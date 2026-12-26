@@ -148,15 +148,34 @@ function words(sec){return Math.round(sec*2.2)}
 $('lens').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;
   [...$('lens').children].forEach(x=>x.classList.remove('on'));c.classList.add('on');target=Number(c.dataset.s)};
 
+async function generateScriptAndHooks(extra){
+  const prompt='নিচের গল্প/অভিজ্ঞতা/টপিক থেকে প্রায় '+target+' সেকেন্ডের ভয়েসওভার স্ক্রিপ্ট (মোটামুটি '+words(target)+' শব্দ) এবং তার জন্য ৩টি আলাদা ধরনের হুক লাইন একসাথে লেখো।\n'+
+    'স্ক্রিপ্টের নিয়ম: ছোট ছোট লাইন, প্রতি লাইনে একটা ভাব। হুক বা চমকপ্রদ শুরু আলাদাভাবে থাকবে, তাই script অংশে সরাসরি গল্পের মূল অংশ দিয়ে শুরু করো এবং শেষে একটা ছোট আবেগময় সমাপ্তি দাও।\n'+DIR+'\n'+
+    'হুকের নিয়ম: প্রতিটা ১ বা ২ বাক্যের, দর্শককে প্রথম ৩ সেকেন্ডেই আটকে দেওয়ার মতো, স্ক্রিপ্টের সাথে মিলিয়ে। শুরুতে [নির্দেশ] দাও ও জোরের শব্দ ‹ › চিহ্নে লেখো।\n'+
+    'ধরন: shock = চমকপ্রদ তথ্য বা বাক্য; mystery = রহস্য/কৌতূহল জাগানো; controversy = বিতর্কিত বা সাহসী দাবি।\n'+
+    'শুধু এই JSON দাও: {"script":"...","shock":"...","mystery":"...","controversy":"..."}\n\nগল্প/টপিক:\n'+story+(extra||'');
+  const raw=await ask(SYS,prompt,true);
+  const cleaned=raw.replace(/^```json|```$/g,'').trim();
+  let j=null;
+  try{j=JSON.parse(cleaned)}catch(_){
+    const m=cleaned.match(/\{[\s\S]*\}/);
+    if(m)j=JSON.parse(m[0]);
+  }
+  if(!j||!j.script)throw new Error('AI-এর উত্তর বোঝা যায়নি, আবার চেষ্টা করুন।');
+  script=String(j.script).trim();
+  hooks=[['চমকপ্রদ তথ্য',j.shock],['রহস্য',j.mystery],['বিতর্কিত দাবি',j.controversy]].filter(x=>x[1]);
+  if(!hooks.length)throw new Error('হুক পাওয়া যায়নি, আবার চেষ্টা করুন।');
+  chosen='';
+}
+
 $('go').onclick=async()=>{
   story=$('story').value.trim();
   if(!story){$('err1').textContent='আগে গল্প বা টপিক লিখুন।';return}
-  $('err1').textContent='';$('go').disabled=true;$('go').textContent='লিখছি...';
+  $('err1').textContent='';$('go').disabled=true;$('go').textContent='স্ক্রিপ্ট ও ৩টি হুক বানাচ্ছি...';
   try{
-    script=await ask(SYS,
-      'নিচের গল্প/অভিজ্ঞতা/টপিক থেকে প্রায় '+target+' সেকেন্ডের ভয়েসওভার স্ক্রিপ্ট লেখো (মোটামুটি '+words(target)+' শব্দ)।\n'+
-      'নিয়ম: ছোট ছোট লাইন, প্রতি লাইনে একটা ভাব। হুক বা চমকপ্রদ শুরু আলাদাভাবে পরে বসবে, তাই তুমি সরাসরি গল্পের মূল অংশ দিয়ে শুরু করো এবং শেষে একটা ছোট আবেগময় সমাপ্তি দাও। শুধু স্ক্রিপ্ট দাও।\n'+DIR+'\nগল্প/টপিক:\n'+story);
+    await generateScriptAndHooks('');
     showScript();
+    showHooks();
   }catch(e){$('err1').textContent=e.message}
   $('go').disabled=false;$('go').textContent='✨ স্ক্রিপ্ট লিখুন';
 };
@@ -169,32 +188,32 @@ function showScript(){
   a.innerHTML='<h3>📝 আপনার স্ক্রিপ্ট</h3><textarea id="script"></textarea>'+
     '<p class="hint">[ ] ব্র্যাকেটে আছে পড়ার নির্দেশ (আবেগ, বিরতি, নিঃশ্বাস), ‹ › চিহ্নে জোরের শব্দ। SRT-তে এগুলো বাদ গিয়ে শুধু কথা যাবে। লেখাটা এখানেই হাতে বদলাতে পারেন।</p>'+
     '<label for="fb">কী বদলাতে চান? (ঐচ্ছিক)</label><input id="fb" placeholder="যেমন: আরেকটু ছোট করো / আরও আবেগ দাও">'+
-    '<div class="row"><button class="s" id="redo">🔄 আবার লিখুন</button><button class="p" id="mkHook">🎣 এই স্ক্রিপ্টের হুক দেখান</button></div>'+
+    '<div class="row"><button class="s" id="redo">🔄 আবার লিখুন (হুকসহ)</button></div>'+
     '<div class="err" id="err2"></div>';
   s.append(me,a);
   $('script').value=script;
-  $('script').oninput=()=>{script=$('script').value;if(hooks){hooks=null;chosen='';const h=$('hookBox');if(h)h.remove()}};
-  $('redo').onclick=redo;$('mkHook').onclick=makeHooks;
-  a.scrollIntoView({behavior:'smooth'});
+  $('script').oninput=()=>{script=$('script').value;if(chosen)finalize()};
+  $('redo').onclick=redo;
 }
 
 async function redo(){
   const fb=$('fb').value.trim();
-  $('err2').textContent='';$('redo').disabled=true;$('redo').textContent='লিখছি...';
+  $('err2').textContent='';$('redo').disabled=true;$('redo').textContent='স্ক্রিপ্ট ও হুক বানাচ্ছি...';
   try{
-    script=await ask(SYS,
-      'এই গল্প/টপিক থেকে আগে একটা স্ক্রিপ্ট লেখা হয়েছে। এবার সেটা নতুন করে লেখো (প্রায় '+target+' সেকেন্ড, মোটামুটি '+words(target)+' শব্দ), হুক ছাড়া, সরাসরি মূল অংশ দিয়ে শুরু করে। শুধু স্ক্রিপ্ট দাও।\n'+DIR+'\nগল্প/টপিক:\n'+story+
-      '\n\nআগের স্ক্রিপ্ট:\n'+$('script').value+(fb?'\n\nবদলানোর নির্দেশ: '+fb:''));
-    $('script').value=script;hooks=null;chosen='';const h=$('hookBox');if(h)h.remove();$('fb').value='';
+    await generateScriptAndHooks('\n\nআগের স্ক্রিপ্ট:\n'+$('script').value+(fb?'\n\nবদলানোর নির্দেশ: '+fb:''));
+    $('script').value=script;$('fb').value='';
+    const oldFin=$('finalBox');if(oldFin)oldFin.remove();
+    showHooks();
   }catch(e){$('err2').textContent=e.message}
-  $('redo').disabled=false;$('redo').textContent='🔄 আবার লিখুন';
+  $('redo').disabled=false;$('redo').textContent='🔄 আবার লিখুন (হুকসহ)';
 }
 
-/* ---------- ধাপ ২: ৩টা হুক ---------- */
-async function makeHooks(){
+/* ---------- ধাপ ২: ৩টা হুক (অটো দেখায়) ---------- */
+async function refreshHooksOnly(){
   script=$('script').value.trim();
-  if(!script){$('err2').textContent='স্ক্রিপ্ট খালি।';return}
-  $('err2').textContent='';$('mkHook').disabled=true;$('mkHook').textContent='হুক বানাচ্ছি...';
+  if(!script){$('err3').textContent='স্ক্রিপ্ট খালি।';return}
+  const btn=$('reHook');
+  $('err3').textContent='';btn.disabled=true;btn.textContent='হুক বানাচ্ছি...';
   try{
     const t=await ask(SYS,
       'নিচের স্ক্রিপ্টটা পড়ে এর জন্য ভিডিওর শুরুর ৩টা আলাদা ধরনের হুক লাইন লেখো। প্রতিটা ১ বা ২ বাক্যের, দর্শককে প্রথম ৩ সেকেন্ডেই আটকে দেওয়ার মতো, স্ক্রিপ্টের গল্পের সাথে মিলিয়ে। প্রতিটা হুকের শুরুতে একটা [নির্দেশ] দাও (যেমন [ধীরে, গলা ভারী] বা [জোরে ও দৃঢ়]) এবং জোরের শব্দ ‹ › চিহ্নে লেখো।\n'+
@@ -203,26 +222,27 @@ async function makeHooks(){
     const j=JSON.parse(t.replace(/^```json|```$/g,'').trim());
     hooks=[['চমকপ্রদ তথ্য',j.shock],['রহস্য',j.mystery],['বিতর্কিত দাবি',j.controversy]].filter(x=>x[1]);
     if(!hooks.length)throw new Error('হুক পাওয়া যায়নি, আবার চেষ্টা করুন।');
+    chosen='';
+    const oldFin=$('finalBox');if(oldFin)oldFin.remove();
     showHooks();
-  }catch(e){$('err2').textContent=e instanceof SyntaxError?'AI-এর উত্তর বোঝা যায়নি, আবার চাপুন।':e.message}
-  $('mkHook').disabled=false;$('mkHook').textContent='🎣 এই স্ক্রিপ্টের হুক দেখান';
+  }catch(e){$('err3').textContent=e instanceof SyntaxError?'AI-এর উত্তর বোঝা যায়নি, আবার চাপুন।':e.message}
+  if($('reHook')){$('reHook').disabled=false;$('reHook').textContent='🔄 অন্য হুক'}
 }
 
 function showHooks(){
   let box=$('hookBox');if(box)box.remove();
   box=document.createElement('div');box.id='hookBox';box.className='msg ai';
-  box.innerHTML='<h3>🎣 ৩টা হুক, একটা বেছে নিন</h3><div id="hl"></div>'+
-    '<div class="row"><button class="s" id="reHook">🔄 অন্য হুক</button><button class="p" id="fin" disabled>✅ ঠিক আছে, ফাইনাল করুন</button></div><div class="err" id="err3"></div>';
+  box.innerHTML='<h3>🎣 ৩টা হুক, একটা বেছে নিন</h3><p class="hint" style="margin:0 0 6px">যেকোনো ১টি হুকের ওপর ট্যাপ করলেই নিচে ফাইনাল স্ক্রিপ্ট তৈরি হয়ে যাবে:</p><div id="hl"></div>'+
+    '<div class="row"><button class="s" id="reHook">🔄 অন্য হুক</button></div><div class="err" id="err3"></div>';
   $('step2').appendChild(box);
   const hl=$('hl');
   hooks.forEach(([type,line])=>{
     const d=document.createElement('div');d.className='hook';
     d.innerHTML='<small></small><span></span>';d.firstChild.textContent=type;d.lastChild.textContent=line;
-    d.onclick=()=>{chosen=line;[...hl.children].forEach(x=>x.classList.remove('sel'));d.classList.add('sel');$('fin').disabled=false};
+    d.onclick=()=>{chosen=line;[...hl.children].forEach(x=>x.classList.remove('sel'));d.classList.add('sel');finalize()};
     hl.appendChild(d);
   });
-  $('reHook').onclick=()=>{$('mkHook').click()};
-  $('fin').onclick=finalize;
+  $('reHook').onclick=refreshHooksOnly;
   box.scrollIntoView({behavior:'smooth'});
 }
 

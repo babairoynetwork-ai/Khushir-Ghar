@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khushir-ghar-pwa-v7';
+const CACHE_NAME = 'khushir-ghar-pwa-v8';
 const APP_SHELL = [
   './',
   './index.html',
