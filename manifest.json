@@ -1,0 +1,32 @@
+{
+  "name": "খুশির ঘর",
+  "short_name": "খুশির ঘর",
+  "description": "মডার্ন গ্রিন AI স্টুডিও — Google Gemini ও ৩টি API Key Auto-Fallback সহ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f9f7",
+  "theme_color": "#1b634d",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
