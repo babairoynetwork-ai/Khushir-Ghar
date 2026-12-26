@@ -456,7 +456,7 @@
         <span id="tabCountText">৮টি ট্যাব</span>
       </div>
       <div class="grid" id="cardsGrid"></div>
-            <div class="version-text">Version 2 · মডার্ন গ্রিন + ৩-Key Auto-Fallback</div>
+            <div class="version-text">Version 3 · মডার্ন গ্রিন + ম্যানুয়াল মডেল ও ৩-Key</div>
     </div>
     <div class="install-banner" id="installBanner">
       <span>📲 ফোনে অ্যাপ হিসেবে ইনস্টল করো</span>
@@ -486,7 +486,7 @@
     <div class="sub-topbar">
       <div class="sub-topbar-left">
         <button class="icon-btn" id="geminiBackBtn" type="button" aria-label="ফিরে যাও">←</button>
-        <div class="sub-title">Google Gemini</div>
+        <div class="sub-title">Google Gemini <span style="font-size:11px;color:#1b634d;font-weight:700;">v3</span></div>
       </div>
       <button class="icon-btn" id="geminiSettingsBtn" type="button" title="API Key সেটিংস" aria-label="API Key সেটিংস">⚙️</button>
     </div>
@@ -543,15 +543,29 @@
       { id: 'storylock', icon: '🔒', label: 'স্টোরি লক চেকার', desc: 'শীঘ্রই আসছে', soon: true }
     ];
 
+    const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
     let keys = [
-      { id: 1, email: '', key: '', limit: 100, used: 0, exhausted: false },
-      { id: 2, email: '', key: '', limit: 100, used: 0, exhausted: false },
-      { id: 3, email: '', key: '', limit: 100, used: 0, exhausted: false }
+      { id: 1, email: '', key: '', model: DEFAULT_MODEL, limit: 100, used: 0, exhausted: false },
+      { id: 2, email: '', key: '', model: DEFAULT_MODEL, limit: 100, used: 0, exhausted: false },
+      { id: 3, email: '', key: '', model: DEFAULT_MODEL, limit: 100, used: 0, exhausted: false }
     ];
 
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) keys = JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length === 3) {
+          keys = parsed.map((k, i) => ({
+            id: k.id || (i + 1),
+            email: k.email || '',
+            key: k.key || '',
+            model: (k.model && k.model.trim()) ? k.model.trim() : DEFAULT_MODEL,
+            limit: Math.max(1, Number(k.limit) || 100),
+            used: Math.max(0, Number(k.used) || 0),
+            exhausted: Boolean(k.exhausted)
+          }));
+        }
+      }
     } catch (e) {}
 
     let messages = [
@@ -624,7 +638,7 @@
         headerApiChip.className = 'api-chip on';
         headerApiChip.textContent = `● Key ${k.id} (${k.used}/${k.limit})`;
         chatBanner.className = 'active-key-banner ok';
-        chatBannerText.textContent = `● Key ${k.id}: ${k.email || 'লেবেল নেই'} (${k.used}/${k.limit})`;
+        chatBannerText.textContent = `● Key ${k.id} (${k.model || DEFAULT_MODEL}) · ${k.used}/${k.limit}`;
       } else {
         headerApiChip.className = 'api-chip warn';
         headerApiChip.textContent = '● API সেট নেই';
@@ -703,6 +717,12 @@
               <input class="field-input" type="number" min="1" data-field="limit" data-idx="${idx}" value="${k.limit}" />
             </div>
           </div>
+          <label class="field-label">মডেলের নাম (ম্যানুয়ালি লেখো বা লিস্ট আনো)</label>
+          <div class="two-col" style="grid-template-columns:1fr 112px;">
+            <input class="field-input" type="text" data-field="model" data-idx="${idx}" value="${(k.model || DEFAULT_MODEL).replace(/"/g, '&quot;')}" placeholder="যেমন: gemini-3.5-flash-lite" />
+            <button class="mini-btn reset" type="button" data-fetch-models="${idx}" style="height:36px;">মডেল লিস্ট আনো</button>
+          </div>
+          <div id="modelPickerWrap-${idx}" style="margin-top:6px;"></div>
           <div class="progress-meta">
             <span>ইউজ হয়েছে: ${k.used} / ${k.limit}</span>
             <span>বাকি: ${isEmpty ? '—' : remaining}</span>
@@ -742,10 +762,54 @@
         });
       });
 
+      keySlotsContainer.querySelectorAll('[data-fetch-models]').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          const i = Number(e.currentTarget.dataset.fetchModels);
+          const apiKey = (keys[i].key || '').trim();
+          const wrap = document.getElementById('modelPickerWrap-' + i);
+          if (!apiKey) {
+            showToast('আগে এই স্লটে API Key বসাও!');
+            return;
+          }
+          wrap.innerHTML = '<div style="font-size:11px;color:#5b726a;">মডেল লিস্ট আনা হচ্ছে...</div>';
+          try {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+            if (!res.ok) {
+              wrap.innerHTML = `<div style="font-size:11px;color:#b91c1c;">লিস্ট আনা যায়নি (এরর ${res.status})</div>`;
+              return;
+            }
+            const data = await res.json();
+            const list = (data.models || [])
+              .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+              .map((m) => (m.name || '').replace(/^models\//, ''))
+              .filter(Boolean);
+            if (!list.length) {
+              wrap.innerHTML = '<div style="font-size:11px;color:#b91c1c;">কোনো চালু মডেল পাওয়া যায়নি।</div>';
+              return;
+            }
+            const sel = document.createElement('select');
+            sel.className = 'field-input';
+            sel.innerHTML = '<option value="">-- এখান থেকে মডেল সিলেক্ট করো --</option>' +
+              list.map((name) => `<option value="${name}" ${name === keys[i].model ? 'selected' : ''}>${name}</option>`).join('');
+            sel.addEventListener('change', () => {
+              if (!sel.value) return;
+              keys[i].model = sel.value;
+              persistKeys();
+              updateAllUI();
+              showToast(`Key ${keys[i].id} মডেল সেট: ${sel.value}`);
+            });
+            wrap.innerHTML = '';
+            wrap.appendChild(sel);
+          } catch (err) {
+            wrap.innerHTML = '<div style="font-size:11px;color:#b91c1c;">নেটওয়ার্ক এরর — আবার চেষ্টা করো।</div>';
+          }
+        });
+      });
+
       keySlotsContainer.querySelectorAll('[data-clear]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           const i = Number(e.currentTarget.dataset.clear);
-          keys[i] = { id: i + 1, email: '', key: '', limit: 100, used: 0, exhausted: false };
+          keys[i] = { id: i + 1, email: '', key: '', model: DEFAULT_MODEL, limit: 100, used: 0, exhausted: false };
           persistKeys();
           updateAllUI();
           showToast(`Key ${i + 1} মুছে ফেলা হয়েছে`);
@@ -810,12 +874,13 @@
         }
         tried.add(idx);
         const slot = keys[idx];
+        const manualModel = (slot.model || '').trim() || DEFAULT_MODEL;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(manualModel)}:generateContent?key=${encodeURIComponent(slot.key.trim())}`;
         let res = null;
         let lastErrText = '';
         let hitRateLimit = false;
 
-        for (const modelName of GEMINI_MODELS) {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(slot.key.trim())}`;
+        {
           res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -826,13 +891,10 @@
 
           if (res.status === 429) {
             hitRateLimit = true;
-            break;
           }
           if (res.status === 404) {
             lastErrText = await res.text();
-            continue;
           }
-          break;
         }
 
         if (hitRateLimit) {
@@ -846,7 +908,7 @@
 
         if (!res || !res.ok) {
           const errText = lastErrText || (res ? await res.text() : 'No response');
-          throw new Error(`Key ${slot.id} এরর (${res ? res.status : 'NET'}): ${errText.slice(0, 160)}`);
+          throw new Error(`Key ${slot.id} [${manualModel}] এরর (${res ? res.status : 'NET'}): ${errText.slice(0, 180)}`);
         }
 
         const data = await res.json();
@@ -946,7 +1008,7 @@
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => reg.update()).catch(() => {});
       });
     }
   </script>

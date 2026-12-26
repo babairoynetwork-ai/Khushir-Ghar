@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khushir-ghar-pwa-v2';
+const CACHE_NAME = 'khushir-ghar-pwa-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -29,18 +29,23 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   if (req.url.includes('generativelanguage.googleapis.com')) return;
 
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      const fetchPromise = fetch(req)
+  // Network-first for HTML/navigation so updates load immediately
+  if (req.mode === 'navigate' || req.url.endsWith('.html') || req.url.endsWith('/')) {
+    event.respondWith(
+      fetch(req)
         .then((res) => {
-          if (res && res.status === 200 && res.type === 'basic') {
+          if (res && res.status === 200) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
           return res;
         })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then((cached) => cached || fetch(req))
   );
 });
