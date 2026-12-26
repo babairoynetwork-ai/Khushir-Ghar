@@ -385,6 +385,88 @@
     }
     .send-btn:disabled { opacity: 0.6; }
 
+    /* Attachment Bar & Preview */
+    .attach-preview {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #e9f5f0;
+      border-top: 1px solid #cce7db;
+      flex-shrink: 0;
+    }
+    .attach-preview.show { display: flex; }
+    .attach-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #b5dac9;
+      flex-shrink: 0;
+    }
+    .attach-meta {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #134a39;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .attach-remove {
+      border: none;
+      background: #fee2e2;
+      color: #b91c1c;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .attach-bar {
+      background: #ffffff;
+      border-top: 1px solid var(--card-border);
+      padding: 6px 10px 2px;
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .attach-chip {
+      flex: 1;
+      border: 1px solid #d1e3dc;
+      background: #f2f7f5;
+      color: #1b634d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .attach-chip:active { transform: scale(0.97); }
+    .bubble-img {
+      display: block;
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      object-fit: cover;
+    }
+    .bubble-file-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      margin-bottom: 5px;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -456,7 +538,7 @@
         <span id="tabCountText">৮টি ট্যাব</span>
       </div>
       <div class="grid" id="cardsGrid"></div>
-            <div class="version-text">Version 4 · মডার্ন গ্রিন + Gemini Hub & Back Fix</div>
+            <div class="version-text">Version 5 · মডার্ন গ্রিন + Camera/Photo/File Upload</div>
     </div>
     <div class="install-banner" id="installBanner">
       <span>📲 ফোনে অ্যাপ হিসেবে ইনস্টল করো</span>
@@ -486,7 +568,7 @@
     <div class="sub-topbar">
       <div class="sub-topbar-left">
         <button class="icon-btn" id="hubBackBtn" type="button" aria-label="ফিরে যাও">←</button>
-        <div class="sub-title">Google Gemini <span style="font-size:11px;color:#1b634d;font-weight:700;">v4</span></div>
+        <div class="sub-title">Google Gemini <span style="font-size:11px;color:#1b634d;font-weight:700;">v5</span></div>
       </div>
     </div>
     <div class="sub-body">
@@ -515,7 +597,7 @@
     <div class="sub-topbar">
       <div class="sub-topbar-left">
         <button class="icon-btn" id="geminiBackBtn" type="button" aria-label="ফিরে যাও">←</button>
-        <div class="sub-title">Gemini API <span style="font-size:11px;color:#1b634d;font-weight:700;">v4</span></div>
+        <div class="sub-title">Gemini API <span style="font-size:11px;color:#1b634d;font-weight:700;">v5</span></div>
       </div>
       <button class="icon-btn" id="geminiSettingsBtn" type="button" title="API Key সেটিংস" aria-label="API Key সেটিংস">⚙️</button>
     </div>
@@ -527,8 +609,23 @@
 
     <div class="chat-messages" id="chatMessages"></div>
 
-    <div class="chat-input-bar">
-      <input id="chatInput" type="text" placeholder="এখানে কিছু জিজ্ঞেস করো..." />
+    <div class="attach-preview" id="attachPreview">
+      <img class="attach-thumb" id="attachThumb" alt="preview" style="display:none;" />
+      <div class="attach-meta" id="attachMeta"></div>
+      <button class="attach-remove" id="attachRemoveBtn" type="button" aria-label="সরাও">✕</button>
+    </div>
+
+    <div class="attach-bar">
+      <button class="attach-chip" id="btnCamera" type="button">📷 ক্যামেরা</button>
+      <button class="attach-chip" id="btnPhotos" type="button">🖼️ ফটো</button>
+      <button class="attach-chip" id="btnFile" type="button">📄 ফাইল</button>
+      <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none;" />
+      <input id="photosInput" type="file" accept="image/*" style="display:none;" />
+      <input id="fileInput" type="file" accept="image/*,application/pdf,text/plain,.txt,.md,.csv,.json,.pdf" style="display:none;" />
+    </div>
+
+    <div class="chat-input-bar" style="border-top:none;padding-top:6px;">
+      <input id="chatInput" type="text" placeholder="প্রশ্ন লেখো বা ছবি/ফাইল পাঠাও..." />
       <button class="send-btn" id="sendChatBtn" type="button">পাঠাও</button>
     </div>
   </div>
@@ -566,7 +663,6 @@
       { id: 'srt', icon: '💬', label: 'SRT সাবটাইটেল', desc: 'এখানে তোমার আগের "SRT সাবটাইটেল" মডিউলের কোড বা লিংক বসাতে পারবে।', soon: false },
       { id: 'script', icon: '✍️', label: 'স্ক্রিপ্ট রাইটার', desc: 'এখানে তোমার আগের "স্ক্রিপ্ট রাইটার" মডিউলের কোড বা লিংক বসাতে পারবে।', soon: false },
       { id: 'imggen', icon: '🖼️', label: 'ইমেজ জেনারেটর', desc: 'এখানে তোমার আগের "ইমেজ জেনারেটর" মডিউলের কোড বা লিংক বসাতে পারবে।', soon: false },
-      { id: 'aistudio', icon: '✨', label: 'AI Image Studio', desc: 'এখানে তোমার আগের "AI Image Studio" মডিউলের কোড বা লিংক বসাতে পারবে।', soon: false },
       { id: 'prompt', icon: '📋', label: 'প্রম্পট ঘর', desc: 'এখানে তোমার আগের "প্রম্পট ঘর" মডিউলের কোড বা লিংক বসাতে পারবে।', soon: false },
       { id: 'gemini', icon: 'gemini', label: 'Google Gemini', desc: 'Gemini API ও Gemini অরিজিনাল', soon: false, isGemini: true }
     ];
@@ -628,7 +724,7 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(keys)); } catch (e) {}
     }
     function persistChat() {
-      try { localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(messages.slice(-40))); } catch (e) {}
+      try { const slim = messages.slice(-40).map(({ role, text, fileName }) => ({ role, text, fileName })); localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(slim)); } catch (e) {}
     }
 
     function showToast(msg) {
@@ -846,12 +942,90 @@
       });
     }
 
+    let pendingAttachment = null; // { name, mimeType, base64, isImage, textContent }
+    const attachPreview = document.getElementById('attachPreview');
+    const attachThumb = document.getElementById('attachThumb');
+    const attachMeta = document.getElementById('attachMeta');
+
+    function clearAttachment() {
+      pendingAttachment = null;
+      attachPreview.classList.remove('show');
+      attachThumb.style.display = 'none';
+      attachThumb.src = '';
+      attachMeta.textContent = '';
+      document.getElementById('cameraInput').value = '';
+      document.getElementById('photosInput').value = '';
+      document.getElementById('fileInput').value = '';
+    }
+
+    function handleSelectedFile(file) {
+      if (!file) return;
+      if (file.size > 12 * 1024 * 1024) {
+        showToast('ফাইল ১২ MB-র ছোট হতে হবে');
+        return;
+      }
+      const isImage = (file.type || '').startsWith('image/');
+      const isText = (file.type || '').startsWith('text/') || /\.(txt|md|csv|json)$/i.test(file.name || '');
+
+      if (isText) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingAttachment = {
+            name: file.name,
+            mimeType: file.type || 'text/plain',
+            isImage: false,
+            textContent: String(reader.result || '').slice(0, 30000)
+          };
+          attachThumb.style.display = 'none';
+          attachMeta.textContent = '📄 ' + file.name;
+          attachPreview.classList.add('show');
+        };
+        reader.readAsText(file);
+      } else {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          const base64 = dataUrl.split(',')[1] || '';
+          pendingAttachment = {
+            name: file.name,
+            mimeType: file.type || (isImage ? 'image/jpeg' : 'application/pdf'),
+            base64,
+            dataUrl: isImage ? dataUrl : '',
+            isImage
+          };
+          if (isImage) {
+            attachThumb.src = dataUrl;
+            attachThumb.style.display = 'block';
+          } else {
+            attachThumb.style.display = 'none';
+          }
+          attachMeta.textContent = (isImage ? '🖼️ ' : '📄 ') + file.name;
+          attachPreview.classList.add('show');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
     function renderMessages() {
       chatMessages.innerHTML = '';
       messages.forEach((m) => {
         const div = document.createElement('div');
         div.className = 'bubble ' + m.role;
-        div.textContent = m.text;
+        if (m.imagePreview) {
+          const img = document.createElement('img');
+          img.className = 'bubble-img';
+          img.src = m.imagePreview;
+          img.alt = m.fileName || 'uploaded image';
+          div.appendChild(img);
+        } else if (m.fileName) {
+          const badge = document.createElement('div');
+          badge.className = 'bubble-file-badge';
+          badge.textContent = '📄 ' + m.fileName;
+          div.appendChild(badge);
+        }
+        const span = document.createElement('div');
+        span.textContent = m.text;
+        div.appendChild(span);
         chatMessages.appendChild(div);
       });
       chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -949,7 +1123,7 @@
       navigateTo('settings');
     }
 
-    async function callGeminiWithFallback(promptText) {
+    async function callGeminiWithFallback(promptText, attachment) {
       const tried = new Set();
       while (true) {
         let idx = -1;
@@ -975,7 +1149,21 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: promptText }] }]
+              contents: [{
+                parts: (() => {
+                  const parts = [];
+                  if (promptText) parts.push({ text: promptText });
+                  if (attachment) {
+                    if (attachment.textContent) {
+                      parts.push({ text: `Attached file (${attachment.name}):\n${attachment.textContent}` });
+                    } else if (attachment.base64) {
+                      parts.push({ inlineData: { mimeType: attachment.mimeType, data: attachment.base64 } });
+                    }
+                  }
+                  if (!parts.length) parts.push({ text: 'এই ছবি বা ফাইলটি বিশ্লেষণ করে বাংলায় বলো।' });
+                  return parts;
+                })()
+              }]
             })
           });
 
@@ -1015,21 +1203,29 @@
     async function sendMessage() {
       if (isSending) return;
       const text = chatInput.value.trim();
-      if (!text) return;
+      const att = pendingAttachment;
+      if (!text && !att) return;
       if (getActiveKeyIndex() < 0) {
         showToast('আগে Settings-এ API Key বসাও!');
         openSettings('gemini');
         return;
       }
 
+      const displayPrompt = text || (att && att.isImage ? 'এই ছবিটি দেখে বলো।' : 'এই ফাইলটি পড়ে সংক্ষেপে বলো।');
       isSending = true;
       sendChatBtn.disabled = true;
-      messages.push({ role: 'user', text });
+      messages.push({
+        role: 'user',
+        text: displayPrompt,
+        fileName: att ? att.name : '',
+        imagePreview: (att && att.isImage) ? att.dataUrl : ''
+      });
       chatInput.value = '';
+      clearAttachment();
       renderMessages();
 
       try {
-        const reply = await callGeminiWithFallback(text);
+        const reply = await callGeminiWithFallback(displayPrompt, att);
         messages.push({ role: 'bot', text: reply });
       } catch (err) {
         messages.push({ role: 'error', text: err.message || 'কানেকশন এরর হয়েছে।' });
@@ -1067,6 +1263,13 @@
       showToast('সব কাউন্ট রিসেট হয়েছে ✓');
     });
     sendChatBtn.addEventListener('click', sendMessage);
+    document.getElementById('btnCamera').addEventListener('click', () => document.getElementById('cameraInput').click());
+    document.getElementById('btnPhotos').addEventListener('click', () => document.getElementById('photosInput').click());
+    document.getElementById('btnFile').addEventListener('click', () => document.getElementById('fileInput').click());
+    document.getElementById('cameraInput').addEventListener('change', (e) => handleSelectedFile(e.target.files[0]));
+    document.getElementById('photosInput').addEventListener('change', (e) => handleSelectedFile(e.target.files[0]));
+    document.getElementById('fileInput').addEventListener('change', (e) => handleSelectedFile(e.target.files[0]));
+    document.getElementById('attachRemoveBtn').addEventListener('click', clearAttachment);
     chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
 
         updateAllUI();
