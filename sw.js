@@ -1,7 +1,13 @@
-const CACHE_NAME = 'khushir-ghar-pwa-v6';
+const CACHE_NAME = 'khushir-ghar-pwa-v7';
 const APP_SHELL = [
   './',
   './index.html',
+  './video-maker.html',
+  './srt.html',
+  './script-writer.html',
+  './image-generator.html',
+  './prompt-ghor.html',
+  './prompts.json',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

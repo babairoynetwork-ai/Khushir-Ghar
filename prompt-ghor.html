@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>প্রম্পট ঘর</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f4;color:#14211a;font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.5}
+header{background:#14643a;color:#fff;padding:18px}
+.w{max-width:560px;margin:auto}
+h1{margin:0;font-size:28px}
+input,select,textarea,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid #14643a;background:#fff;color:#14643a;padding:0 16px;font-weight:700}
+.on,.main{background:#14643a;color:#fff}
+input,select,textarea{width:100%;padding:11px 14px;border:1px solid #cddbd2;border-radius:12px;background:#fff;color:#14211a}
+main{padding:12px 16px 40px}
+#cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+article,dialog{background:#fff;border:1px solid #dbe5de;border-radius:16px;padding:14px}
+article{margin-bottom:10px}
+article h2{margin:0;font-size:18px}
+article small{color:#14643a;font-weight:700}
+article p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px;color:#46564c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.row{display:flex;gap:8px}
+.row .main{flex:1}
+.done{background:#dcefe2;color:#0b4527}
+dialog{width:min(92vw,480px)}
+dialog::backdrop{background:#0007}
+dialog form{display:grid;gap:10px}
+</style>
+</head>
+<body>
+<header><div class="w"><div style="display:flex;justify-content:space-between;align-items:center"><a href="index.html" style="color:#fff;padding:6px 0">← খুশির ঘর</a><button id="ref" type="button" style="border-color:#fff;border-radius:99px">↻ রিফ্রেশ</button></div><h1>প্রম্পট ঘর</h1><div>এক চাপে কপি, চ্যাটে পেস্ট</div>
+<input id="q" type="search" placeholder="প্রম্পট খুঁজুন…" aria-label="প্রম্পট খুঁজুন" style="margin-top:12px"></div></header>
+<main class="w">
+<div id="cats"></div>
+<button id="add" class="main" hidden style="width:100%;margin-bottom:12px">+ নতুন প্রম্পট যোগ করুন</button>
+<div id="list"></div>
+<div id="pub" hidden style="margin-top:16px"><p id="state" role="status"></p>
+<div id="connect"><p>সেভ করলেই সবার কাছে পৌঁছাতে একবার GitHub টোকেন বসান।</p>
+<input id="tok" type="password" autocomplete="off" placeholder="GitHub টোকেন পেস্ট করুন" aria-label="GitHub টোকেন">
+<button id="link" class="main" style="width:100%;margin-top:8px">যুক্ত করুন</button></div>
+<div class="row" style="margin-top:8px"><button id="send" class="main">এখনই প্রকাশ করুন</button><button id="reset">অনলাইনেরটা আনুন</button></div>
+<button id="unlink" style="width:100%;margin-top:8px">এই ফোন থেকে টোকেন মুছুন</button></div>
+</main>
+<dialog id="dlg"><form id="form">
+<input id="t" placeholder="প্রম্পটের নাম" required>
+<input id="c" placeholder="বিভাগ (যেমন: ভিডিও)" list="dl" required><datalist id="dl"></datalist>
+<textarea id="x" rows="7" placeholder="প্রম্পট লিখুন বা পেস্ট করুন" required></textarea>
+<div class="row"><button class="main">সেভ করুন</button><button type="button" id="cancel">বাতিল</button></div>
+</form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+let data=[],online=null,msg='লোড হচ্ছে…';
+const admin=new URLSearchParams(location.search).has('admin');
+let cat='সব',edit=null;
+const save=()=>{try{localStorage.setItem('promptGhor',JSON.stringify(data))}catch(e){alert('এই ব্রাউজারে সেভ হচ্ছে না')}publish()};
+const API='https://api.github.com/repos/babairoynetwork-ai/Khushir-tool/contents/prompts.json';
+let token='',status='',queue=Promise.resolve();
+try{token=localStorage.getItem('promptGhorToken')||''}catch(e){}
+async function gh(opt={}){
+ const h={Accept:'application/vnd.github+json'};if(token)h.Authorization='Bearer '+token;
+ return fetch(API+(opt.method?'':'?ref=main'),{...opt,headers:h,cache:'no-store'});
+}
+async function readRemote(){
+ const r=await gh();
+ if(r.status===404)return{list:[],sha:undefined};
+ if(!r.ok)throw r.status;
+ const j=await r.json();
+ const list=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+ if(!Array.isArray(list))throw 0;
+ return{list,sha:j.sha};
+}
+// একটার পর একটা পাঠানো হয়, যাতে দ্রুত দুবার সেভ করলেও সংঘর্ষ না হয়
+function publish(){queue=queue.then(send);return queue}
+async function send(){
+ if(!token){status='⚠ এখনো প্রকাশ হয়নি। আগে নিচে টোকেন বসান।';return render()}
+ status='প্রকাশ হচ্ছে…';render();
+ try{
+  const text=JSON.stringify(data,null,1),{sha}=await readRemote();
+  let bin='';new TextEncoder().encode(text).forEach(b=>bin+=String.fromCharCode(b));
+  const r=await gh({method:'PUT',body:JSON.stringify({message:'প্রম্পট আপডেট [skip ci]',content:btoa(bin),sha,branch:'main'})});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(x){}throw{s:r.status,m}}
+  online=JSON.parse(text);
+  if(JSON.stringify(data)===text)try{localStorage.removeItem('promptGhor')}catch(e){}
+  status='✓ প্রকাশ হয়েছে। কয়েক মিনিটে সবাই দেখবে।';
+ }catch(e){
+  const s=e&&e.s||e,m=e&&e.m?' ('+e.m+')':'';status='⚠ প্রকাশ হয়নি। '+(s===401?'টোকেন ভুল বা মেয়াদ শেষ।':s===403||s===404?'টোকেনে এই রিপোতে লেখার অনুমতি নেই।':'কারণ: '+(s&&s.message||s)+m)+' [কোড: '+(s&&s.message||s)+']';
+ }
+ render();
+}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;return e}
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);return true}catch(e){
+  const a=el('textarea');a.value=text;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}
+}
+function open_(p){edit=p;$('t').value=p?p.t:'';$('c').value=p?p.c:'';$('x').value=p?p.x:'';$('dlg').showModal()}
+function render(){
+ const cats=[...new Set(data.map(p=>p.c))];
+ if(!cats.includes(cat))cat='সব';
+ $('cats').replaceChildren(...['সব',...cats].map(n=>{const b=el('button',n,n===cat?'on':'');b.onclick=()=>{cat=n;render()};return b}));
+ $('dl').replaceChildren(...cats.map(n=>{const o=el('option');o.value=n;return o}));
+ const q=$('q').value.trim().toLowerCase();
+ const shown=data.filter(p=>(cat==='সব'||p.c===cat)&&(p.t+' '+p.x).toLowerCase().includes(q));
+ $('list').replaceChildren(...shown.map(p=>{
+  const a=el('article'),row=el('div','','row'),b=el('button','কপি করুন','main'),e=el('button','এডিট'),d=el('button','মুছুন');
+  b.onclick=async()=>{const ok=await copy(p.x);b.textContent=ok?'✓ কপি হয়েছে':'কপি হয়নি';b.className='main done';setTimeout(()=>{b.textContent='কপি করুন';b.className='main'},1500)};
+  e.onclick=()=>open_(p);
+  d.onclick=()=>{if(confirm('প্রম্পটটা মুছবেন?')){data=data.filter(x=>x!==p);save();render()}};
+  row.append(b);if(admin)row.append(e,d);a.append(el('small',p.c),el('h2',p.t),el('p',p.x),row);return a}));
+ if(!shown.length)$('list').append(el('p',msg||'কোনো প্রম্পট পাওয়া যায়নি'));
+ if(admin){
+  $('state').textContent=status||(JSON.stringify(data)===JSON.stringify(online)?'✓ সবাই এই তালিকাই দেখছে':'⚠ কিছু বদল এখনো প্রকাশ হয়নি।');
+  $('connect').hidden=!!token;$('unlink').hidden=!token;
+ }
+}
+$('q').oninput=render;
+$('add').onclick=()=>open_(null);
+$('cancel').onclick=()=>$('dlg').close();
+$('form').onsubmit=e=>{e.preventDefault();const n={t:$('t').value.trim(),c:$('c').value.trim(),x:$('x').value.trim()};
+ edit?Object.assign(edit,n):data.unshift(n);save();$('dlg').close();render()};
+$('link').onclick=async()=>{
+ const v=$('tok').value.trim();if(!v)return;
+ token=v;$('tok').value='';
+ try{localStorage.setItem('promptGhorToken',v)}catch(e){}
+ if(JSON.stringify(data)!==JSON.stringify(online))return publish();
+ status='টোকেন রাখা হলো। পরের সেভে প্রকাশ হবে।';render();
+};
+$('send').onclick=publish;
+$('unlink').onclick=()=>{token='';status='';try{localStorage.removeItem('promptGhorToken')}catch(e){}render()};
+$('reset').onclick=()=>{if(confirm('আপলোড না করা বদলগুলো মুছে যাবে। ঠিক আছে?')){try{localStorage.removeItem('promptGhor')}catch(e){}location.reload()}};
+async function load(){
+ let draft=null,ok=false;
+ if(admin)try{const s=JSON.parse(localStorage.getItem('promptGhor'));if(Array.isArray(s))draft=s}catch(e){}
+ try{if(admin)online=(await readRemote()).list;else{const r=await fetch('https://raw.githubusercontent.com/babairoynetwork-ai/Khushir-tool/main/prompts.json?t='+Date.now(),{cache:'no-store'});
+  if(r.status===404)online=[];else{if(!r.ok)throw 0;online=await r.json();if(!Array.isArray(online))throw 0}}
+  msg='';ok=true}
+ catch(e){msg='প্রম্পট লোড হয়নি। ইন্টারনেট দেখে পেজ রিফ্রেশ করুন।'}
+ data=draft||(online?online.slice():data);
+ // অনলাইন তালিকা না পেলে যোগ/ডাউনলোড বন্ধ, নইলে পুরোনো প্রম্পট হারাতে পারে
+ if(admin&&(online||draft)){$('add').hidden=$('pub').hidden=false}
+ render();
+ return ok;
+}
+$('ref').onclick=async()=>{
+ const b=$('ref');b.disabled=true;b.textContent='আনছে…';
+ b.textContent=await load()?'✓ হয়েছে':'⚠ হয়নি';
+ setTimeout(()=>{b.textContent='↻ রিফ্রেশ';b.disabled=false},1500);
+};
+load();
+</script>
+</body>
+</html>
