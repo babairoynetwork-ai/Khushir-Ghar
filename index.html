@@ -456,7 +456,7 @@
         <span id="tabCountText">৮টি ট্যাব</span>
       </div>
       <div class="grid" id="cardsGrid"></div>
-            <div class="version-text">Version 3 · মডার্ন গ্রিন + ম্যানুয়াল মডেল ও ৩-Key</div>
+            <div class="version-text">Version 4 · মডার্ন গ্রিন + Gemini Hub & Back Fix</div>
     </div>
     <div class="install-banner" id="installBanner">
       <span>📲 ফোনে অ্যাপ হিসেবে ইনস্টল করো</span>
@@ -481,12 +481,41 @@
     </div>
   </div>
 
+  <!-- Google Gemini Hub View (2 sub-tabs inside: Gemini API & Gemini অরিজিনাল) -->
+  <div class="sub-view" id="geminiHubView">
+    <div class="sub-topbar">
+      <div class="sub-topbar-left">
+        <button class="icon-btn" id="hubBackBtn" type="button" aria-label="ফিরে যাও">←</button>
+        <div class="sub-title">Google Gemini <span style="font-size:11px;color:#1b634d;font-weight:700;">v4</span></div>
+      </div>
+    </div>
+    <div class="sub-body">
+      <div class="grid" style="margin-bottom:14px;">
+        <button class="card gemini-card" id="openGeminiApiCard" type="button">
+          <div class="icon-pill">🔑</div>
+          <div class="label">Gemini API</div>
+          <div class="sub">৩-Key ও সেটিংস</div>
+        </button>
+        <button class="card gemini-card" id="openGeminiOrigCard" type="button">
+          <div class="icon-pill">✨</div>
+          <div class="label">Gemini অরিজিনাল</div>
+          <div class="sub">Gmail লগইনসহ</div>
+        </button>
+      </div>
+      <div class="sub-card">
+        <h3>কোনটায় কী পাবে?</h3>
+        <p><strong>Gemini API:</strong> লগইন ছাড়াই তোমার সেভ করা ৩টি API Key দিয়ে চ্যাট ও অটো-ফলব্যাক।</p>
+        <p style="margin-top:6px;"><strong>Gemini অরিজিনাল:</strong> Google সিকিউরিটির কারণে আসল <code>gemini.google.com</code> আলাদা Chrome ট্যাবে খুলবে—সেখানে Gmail লগইন করে ইমেজ আপলোড, ফাইল আপলোড, শেয়ারিং ও মেমোরি সব একইভাবে পাবে।</p>
+      </div>
+    </div>
+  </div>
+
   <!-- Google Gemini Real API Chat View -->
   <div class="sub-view" id="geminiView">
     <div class="sub-topbar">
       <div class="sub-topbar-left">
         <button class="icon-btn" id="geminiBackBtn" type="button" aria-label="ফিরে যাও">←</button>
-        <div class="sub-title">Google Gemini <span style="font-size:11px;color:#1b634d;font-weight:700;">v3</span></div>
+        <div class="sub-title">Gemini API <span style="font-size:11px;color:#1b634d;font-weight:700;">v4</span></div>
       </div>
       <button class="icon-btn" id="geminiSettingsBtn" type="button" title="API Key সেটিংস" aria-label="API Key সেটিংস">⚙️</button>
     </div>
@@ -539,8 +568,7 @@
       { id: 'imggen', icon: '🖼️', label: 'ইমেজ জেনারেটর', desc: 'এখানে তোমার আগের "ইমেজ জেনারেটর" মডিউলের কোড বা লিংক বসাতে পারবে।', soon: false },
       { id: 'aistudio', icon: '✨', label: 'AI Image Studio', desc: 'এখানে তোমার আগের "AI Image Studio" মডিউলের কোড বা লিংক বসাতে পারবে।', soon: false },
       { id: 'prompt', icon: '📋', label: 'প্রম্পট ঘর', desc: 'এখানে তোমার আগের "প্রম্পট ঘর" মডিউলের কোড বা লিংক বসাতে পারবে।', soon: false },
-      { id: 'gemini', icon: 'gemini', label: 'Google Gemini', desc: 'লগইন ছাড়াই ৩টি API Key Auto-Fallback সহ চ্যাট।', soon: false, isGemini: true },
-      { id: 'storylock', icon: '🔒', label: 'স্টোরি লক চেকার', desc: 'শীঘ্রই আসছে', soon: true }
+      { id: 'gemini', icon: 'gemini', label: 'Google Gemini', desc: 'Gemini API ও Gemini অরিজিনাল', soon: false, isGemini: true }
     ];
 
     const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
@@ -585,6 +613,7 @@
     const tabCountText = document.getElementById('tabCountText');
     const headerApiChip = document.getElementById('headerApiChip');
     const moduleView = document.getElementById('moduleView');
+    const geminiHubView = document.getElementById('geminiHubView');
     const geminiView = document.getElementById('geminiView');
     const settingsView = document.getElementById('settingsView');
     const keySlotsContainer = document.getElementById('keySlotsContainer');
@@ -666,7 +695,7 @@
             <div class="icon-pill">${geminiSvg()}</div>
             <div class="label">${tab.label}</div>
           `;
-          card.addEventListener('click', openGemini);
+          card.addEventListener('click', openGeminiHub);
         } else {
           card.innerHTML = `
             <div class="icon-pill">${tab.icon}</div>
@@ -830,33 +859,94 @@
 
     function closeAllViews() {
       moduleView.classList.remove('open');
+      geminiHubView.classList.remove('open');
       geminiView.classList.remove('open');
       settingsView.classList.remove('open');
     }
-    function goHome() { prevView = 'home'; closeAllViews(); }
+    let currentView = 'home';
+    let lastModTab = null;
+
+    function showViewInternal(viewName) {
+      closeAllViews();
+      currentView = viewName;
+      if (viewName === 'module' && lastModTab) {
+        document.getElementById('modTitle').textContent = lastModTab.icon + ' ' + lastModTab.label;
+        document.getElementById('modCardHeading').textContent = lastModTab.label;
+        document.getElementById('modCardDesc').textContent = lastModTab.desc;
+        moduleView.classList.add('open');
+      } else if (viewName === 'hub') {
+        geminiHubView.classList.add('open');
+      } else if (viewName === 'gemini') {
+        renderMessages();
+        geminiView.classList.add('open');
+      } else if (viewName === 'settings') {
+        renderKeySlots();
+        settingsView.classList.add('open');
+      }
+    }
+
+    function navigateTo(viewName) {
+      if (currentView !== viewName) {
+        try {
+          history.pushState({ view: viewName, prev: currentView }, '', '#' + viewName);
+        } catch (e) {}
+      }
+      showViewInternal(viewName);
+    }
+
+    window.addEventListener('popstate', (e) => {
+      const target = (e.state && e.state.view) ? e.state.view : 'home';
+      showViewInternal(target);
+    });
+
+    try {
+      history.replaceState({ view: 'home' }, '', '#home');
+    } catch (e) {}
+
+    function goBackStep() {
+      if (history.state && history.state.view && history.state.view !== 'home') {
+        history.back();
+      } else {
+        showViewInternal('home');
+      }
+    }
+
+    function goHome() {
+      prevView = 'home';
+      showViewInternal('home');
+      try { history.replaceState({ view: 'home' }, '', '#home'); } catch (e) {}
+    }
 
     function openModule(tab) {
       if (tab.soon) { showToast('"' + tab.label + '" — শীঘ্রই আসছে!'); return; }
+      lastModTab = tab;
       prevView = 'home';
-      closeAllViews();
-      document.getElementById('modTitle').textContent = tab.icon + ' ' + tab.label;
-      document.getElementById('modCardHeading').textContent = tab.label;
-      document.getElementById('modCardDesc').textContent = tab.desc;
-      moduleView.classList.add('open');
+      navigateTo('module');
+    }
+
+    function openGeminiHub() {
+      prevView = 'home';
+      navigateTo('hub');
     }
 
     function openGemini() {
-      prevView = 'home';
-      closeAllViews();
-      renderMessages();
-      geminiView.classList.add('open');
+      prevView = 'hub';
+      navigateTo('gemini');
+    }
+
+    function openGeminiOriginal() {
+      const a = document.createElement('a');
+      a.href = 'https://gemini.google.com';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
 
     function openSettings(from) {
-      prevView = from || 'home';
-      closeAllViews();
-      renderKeySlots();
-      settingsView.classList.add('open');
+      prevView = from || currentView || 'home';
+      navigateTo('settings');
     }
 
     async function callGeminiWithFallback(promptText) {
@@ -956,14 +1046,15 @@
       renderGrid();
     });
     headerApiChip.addEventListener('click', () => openSettings('home'));
-    document.getElementById('modBackBtn').addEventListener('click', goHome);
-    document.getElementById('modOpenGeminiBtn').addEventListener('click', openGemini);
-    document.getElementById('geminiBackBtn').addEventListener('click', goHome);
+    document.getElementById('modBackBtn').addEventListener('click', goBackStep);
+    document.getElementById('modOpenGeminiBtn').addEventListener('click', openGeminiHub);
+    document.getElementById('geminiBackBtn').addEventListener('click', goBackStep);
     document.getElementById('geminiSettingsBtn').addEventListener('click', () => openSettings('gemini'));
     document.getElementById('bannerSettingsBtn').addEventListener('click', () => openSettings('gemini'));
-    document.getElementById('settingsBackBtn').addEventListener('click', () => {
-      if (prevView === 'gemini') openGemini(); else goHome();
-    });
+    document.getElementById('settingsBackBtn').addEventListener('click', goBackStep);
+    document.getElementById('hubBackBtn').addEventListener('click', goBackStep);
+    document.getElementById('openGeminiApiCard').addEventListener('click', openGemini);
+    document.getElementById('openGeminiOrigCard').addEventListener('click', openGeminiOriginal);
     document.getElementById('saveAllKeysBtn').addEventListener('click', () => {
       persistKeys();
       updateAllUI();
