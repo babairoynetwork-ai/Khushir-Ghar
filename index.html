@@ -538,7 +538,7 @@
         <span id="tabCountText">৮টি ট্যাব</span>
       </div>
       <div class="grid" id="cardsGrid"></div>
-            <div class="version-text">Version 5 · মডার্ন গ্রিন + Camera/Photo/File Upload</div>
+            <div class="version-text">Version 6 · মডার্ন গ্রিন + All Code/File Upload</div>
     </div>
     <div class="install-banner" id="installBanner">
       <span>📲 ফোনে অ্যাপ হিসেবে ইনস্টল করো</span>
@@ -568,7 +568,7 @@
     <div class="sub-topbar">
       <div class="sub-topbar-left">
         <button class="icon-btn" id="hubBackBtn" type="button" aria-label="ফিরে যাও">←</button>
-        <div class="sub-title">Google Gemini <span style="font-size:11px;color:#1b634d;font-weight:700;">v5</span></div>
+        <div class="sub-title">Google Gemini <span style="font-size:11px;color:#1b634d;font-weight:700;">v6</span></div>
       </div>
     </div>
     <div class="sub-body">
@@ -597,7 +597,7 @@
     <div class="sub-topbar">
       <div class="sub-topbar-left">
         <button class="icon-btn" id="geminiBackBtn" type="button" aria-label="ফিরে যাও">←</button>
-        <div class="sub-title">Gemini API <span style="font-size:11px;color:#1b634d;font-weight:700;">v5</span></div>
+        <div class="sub-title">Gemini API <span style="font-size:11px;color:#1b634d;font-weight:700;">v6</span></div>
       </div>
       <button class="icon-btn" id="geminiSettingsBtn" type="button" title="API Key সেটিংস" aria-label="API Key সেটিংস">⚙️</button>
     </div>
@@ -621,7 +621,7 @@
       <button class="attach-chip" id="btnFile" type="button">📄 ফাইল</button>
       <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none;" />
       <input id="photosInput" type="file" accept="image/*" style="display:none;" />
-      <input id="fileInput" type="file" accept="image/*,application/pdf,text/plain,.txt,.md,.csv,.json,.pdf" style="display:none;" />
+      <input id="fileInput" type="file" style="display:none;" />
     </div>
 
     <div class="chat-input-bar" style="border-top:none;padding-top:6px;">
@@ -965,7 +965,7 @@
         return;
       }
       const isImage = (file.type || '').startsWith('image/');
-      const isText = (file.type || '').startsWith('text/') || /\.(txt|md|csv|json)$/i.test(file.name || '');
+      const isText = /^(text\/|application\/(json|javascript|xml|x-javascript))/i.test(file.type || '') || /\.(txt|md|csv|json|html|htm|css|js|mjs|cjs|jsx|ts|tsx|xml|svg|py|java|kt|gradle|properties|yaml|yml|toml|ini|sql|sh|bat|log|env)$/i.test(file.name || '');
 
       if (isText) {
         const reader = new FileReader();
@@ -974,7 +974,7 @@
             name: file.name,
             mimeType: file.type || 'text/plain',
             isImage: false,
-            textContent: String(reader.result || '').slice(0, 30000)
+            textContent: String(reader.result || '').slice(0, 150000)
           };
           attachThumb.style.display = 'none';
           attachMeta.textContent = '📄 ' + file.name;
