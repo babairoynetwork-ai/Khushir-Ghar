@@ -548,6 +548,116 @@
 
 
 
+  <!-- Video Downloader Hub View (2 sub-tabs inside: FB Video Download & INSTA Video Download) -->
+  <div class="sub-view" id="videoDlHubView">
+    <div class="sub-topbar">
+      <div class="sub-topbar-left">
+        <button class="icon-btn" id="videoDlHubBackBtn" type="button" aria-label="ফিরে যাও">←</button>
+        <div class="sub-title">Video Downloader</div>
+      </div>
+      <button class="icon-btn" id="videoDlSettingsBtn" type="button" title="ডাউনলোডার লিংক সেটিংস" aria-label="ডাউনলোডার লিংক সেটিংস">⚙️</button>
+    </div>
+    <div class="sub-body">
+      <div class="grid" style="margin-bottom:14px;">
+        <button class="card" id="openFbDlCard" type="button">
+          <div class="icon-pill">📘</div>
+          <div class="label">FB Video Download</div>
+          <div class="sub">Facebook ভিডিও ও রিল</div>
+        </button>
+        <button class="card" id="openInstaDlCard" type="button">
+          <div class="icon-pill">📸</div>
+          <div class="label">INSTA Video Download</div>
+          <div class="sub">Instagram রিল ও ভিডিও</div>
+        </button>
+      </div>
+      <div class="sub-card">
+        <h3>কীভাবে কাজ করে?</h3>
+        <p>Facebook বা Instagram থেকে ভিডিওর লিংক কপি করে ভেতরে পেস্ট করো। তোমার লিংক অটো-কপি হয়ে ডাউনলোডার সাইটে খুলে যাবে—সেখান থেকে সহজেই HD বা SD-তে সেভ করতে পারবে।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FB Video Download View -->
+  <div class="sub-view" id="fbDlView">
+    <div class="sub-topbar">
+      <div class="sub-topbar-left">
+        <button class="icon-btn" id="fbDlBackBtn" type="button" aria-label="ফিরে যাও">←</button>
+        <div class="sub-title">FB Video Download</div>
+      </div>
+    </div>
+    <div class="sub-body">
+      <div class="sub-card">
+        <h3>📘 Facebook ভিডিও ডাউনলোড</h3>
+        <p>Facebook ভিডিও, রিল বা শেয়ার লিংক নিচে পেস্ট করো (শুধু পাবলিক ভিডিও কাজ করবে)।</p>
+        <label class="field-label" for="fbUrlInput">Facebook ভিডিওর লিংক</label>
+        <input class="field-input" id="fbUrlInput" type="url" placeholder="https://www.facebook.com/..." autocomplete="off" />
+        <div class="slot-actions">
+          <button class="mini-btn reset" id="fbPasteBtn" type="button">📋 পেস্ট</button>
+          <button class="mini-btn del" id="fbClearBtn" type="button">✕ ক্লিয়ার</button>
+        </div>
+        <button class="action-btn primary" id="fbDownloadBtn" type="button">⬇️ ডাউনলোড করো</button>
+        <p style="margin-top:10px;font-size:12px;color:#5b726a;">কানেক্টেড লিংক: <strong id="fbConnectedLabel"></strong></p>
+      </div>
+      <div class="info-note">
+        <strong>টিপস:</strong> বাটন চাপলে ভিডিওর লিংক অটো কপি হয়ে তোমার সেভ করা FB ডাউনলোডার লিংক নতুন ট্যাবে খুলবে—সেখানে পেস্ট করে <strong>Download</strong> চাপো। লিংক বদলাতে আগের পেজের <strong>⚙️</strong> সেটিংসে যাও।
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTA Video Download View -->
+  <div class="sub-view" id="instaDlView">
+    <div class="sub-topbar">
+      <div class="sub-topbar-left">
+        <button class="icon-btn" id="instaDlBackBtn" type="button" aria-label="ফিরে যাও">←</button>
+        <div class="sub-title">INSTA Video Download</div>
+      </div>
+    </div>
+    <div class="sub-body">
+      <div class="sub-card">
+        <h3>📸 Instagram ভিডিও ও রিল ডাউনলোড</h3>
+        <p>Instagram Reel, পোস্ট ভিডিও বা শেয়ার লিংক নিচে পেস্ট করো (শুধু পাবলিক অ্যাকাউন্ট)।</p>
+        <label class="field-label" for="instaUrlInput">Instagram লিংক</label>
+        <input class="field-input" id="instaUrlInput" type="url" placeholder="https://www.instagram.com/reel/..." autocomplete="off" />
+        <div class="slot-actions">
+          <button class="mini-btn reset" id="instaPasteBtn" type="button">📋 পেস্ট</button>
+          <button class="mini-btn del" id="instaClearBtn" type="button">✕ ক্লিয়ার</button>
+        </div>
+        <button class="action-btn primary" id="instaFastDlBtn" type="button">⬇️ ডাউনলোড করো</button>
+        <p style="margin-top:10px;font-size:12px;color:#5b726a;">কানেক্টেড লিংক: <strong id="instaConnectedLabel"></strong></p>
+      </div>
+      <div class="info-note">
+        <strong>টিপস:</strong> বাটন চাপলে ভিডিওর লিংক অটো কপি হয়ে তোমার সেভ করা INSTA ডাউনলোডার লিংক নতুন ট্যাবে খুলবে। লিংক বদলাতে আগের পেজের <strong>⚙️</strong> সেটিংসে যাও।
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Downloader Settings View (Editable FB & INSTA links) -->
+  <div class="sub-view" id="videoDlSettingsView">
+    <div class="sub-topbar">
+      <div class="sub-topbar-left">
+        <button class="icon-btn" id="videoDlSettingsBackBtn" type="button" aria-label="ফিরে যাও">←</button>
+        <div class="sub-title">ডাউনলোডার লিংক সেটিংস</div>
+      </div>
+    </div>
+    <div class="sub-body">
+      <div class="info-note">
+        এখানে Facebook ও Instagram ভিডিও ডাউনলোডের জন্য নিজের পছন্দের ওয়েবসাইট লিংক বসিয়ে সেভ করো। সেভ করলে ওই লিংকগুলো সরাসরি দুটো ট্যাবের সাথে কানেক্ট থাকবে।
+      </div>
+      <div class="sub-card">
+        <h3>📘 FB Video Download লিংক</h3>
+        <label class="field-label" for="fbSiteUrlInput">ডাউনলোডার ওয়েবসাইট লিংক</label>
+        <input class="field-input" id="fbSiteUrlInput" type="url" placeholder="https://fdown.net/" autocomplete="off" />
+
+        <h3 style="margin-top:16px;">📸 INSTA Video Download লিংক</h3>
+        <label class="field-label" for="instaSiteUrlInput">ডাউনলোডার ওয়েবসাইট লিংক</label>
+        <input class="field-input" id="instaSiteUrlInput" type="url" placeholder="https://fastdl.app/en3sr/instagram-reels-download" autocomplete="off" />
+
+        <button class="action-btn primary" id="saveVdlLinksBtn" type="button">💾 লিংক সেভ করো</button>
+        <button class="action-btn outline" id="resetVdlLinksBtn" type="button">↻ ডিফল্ট লিংকে রিসেট করো</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Google Gemini Hub View (2 sub-tabs inside: Gemini API & Gemini অরিজিনাল) -->
   <div class="sub-view" id="geminiHubView">
     <div class="sub-topbar">
@@ -647,8 +757,8 @@
       { id: 'motion', icon: '🎬', label: 'মোশন ভিডিও মেকার', desc: 'মোশন ভিডিও মেকার টুল', href: './video-maker.html', soon: false },
       { id: 'srt', icon: '💬', label: 'SRT সাবটাইটেল', desc: 'SRT সাবটাইটেল জেনারেটর', href: './srt.html', soon: false },
       { id: 'script', icon: '✍️', label: 'স্ক্রিপ্ট রাইটার', desc: 'স্ক্রিপ্ট লেখার টুল', href: './script-writer.html', soon: false },
-      { id: 'imggen', icon: '🖼️', label: 'ইমেজ জেনারেটর', desc: 'ইমেজ তৈরি করার টুল', href: './image-generator.html', soon: false },
       { id: 'prompt', icon: '📋', label: 'প্রম্পট ঘর', desc: 'প্রম্পট কালেকশন ও লাইব্রেরি', href: './prompt-ghor.html', soon: false },
+      { id: 'videodl', icon: '⬇️', label: 'Video Downloader', desc: 'FB ও INSTA ভিডিও ডাউনলোড', soon: false, isVideoDl: true },
       { id: 'gemini', icon: 'gemini', label: 'Google Gemini', desc: 'Gemini API ও Gemini অরিজিনাল', soon: false, isGemini: true }
     ];
 
@@ -694,6 +804,10 @@
     const tabCountText = document.getElementById('tabCountText');
     const headerApiChip = document.getElementById('headerApiChip');
     const geminiHubView = document.getElementById('geminiHubView');
+    const videoDlHubView = document.getElementById('videoDlHubView');
+    const fbDlView = document.getElementById('fbDlView');
+    const instaDlView = document.getElementById('instaDlView');
+    const videoDlSettingsView = document.getElementById('videoDlSettingsView');
     const geminiView = document.getElementById('geminiView');
     const settingsView = document.getElementById('settingsView');
     const keySlotsContainer = document.getElementById('keySlotsContainer');
@@ -776,6 +890,12 @@
             <div class="label">${tab.label}</div>
           `;
           card.addEventListener('click', openGeminiHub);
+        } else if (tab.isVideoDl) {
+          card.innerHTML = `
+            <div class="icon-pill">${tab.icon}</div>
+            <div class="label">${tab.label}</div>
+          `;
+          card.addEventListener('click', openVideoDlHub);
         } else {
           card.innerHTML = `
             <div class="icon-pill">${tab.icon}</div>
@@ -1019,6 +1139,10 @@
       geminiHubView.classList.remove('open');
       geminiView.classList.remove('open');
       settingsView.classList.remove('open');
+      videoDlHubView.classList.remove('open');
+      fbDlView.classList.remove('open');
+      instaDlView.classList.remove('open');
+      videoDlSettingsView.classList.remove('open');
     }
     let currentView = 'home';
 
@@ -1033,6 +1157,17 @@
       } else if (viewName === 'settings') {
         renderKeySlots();
         settingsView.classList.add('open');
+      } else if (viewName === 'videodl') {
+        videoDlHubView.classList.add('open');
+      } else if (viewName === 'fbdl') {
+        updateVdlConnectedLabels();
+        fbDlView.classList.add('open');
+      } else if (viewName === 'instadl') {
+        updateVdlConnectedLabels();
+        instaDlView.classList.add('open');
+      } else if (viewName === 'vdlsettings') {
+        loadVdlSettingsInputs();
+        videoDlSettingsView.classList.add('open');
       }
     }
 
@@ -1073,6 +1208,53 @@
       if (tab.href) {
         window.location.href = tab.href;
       }
+    }
+
+    function openVideoDlHub() {
+      prevView = 'home';
+      navigateTo('videodl');
+    }
+
+    function openFbDl() {
+      prevView = 'videodl';
+      navigateTo('fbdl');
+    }
+
+    function openInstaDl() {
+      prevView = 'videodl';
+      navigateTo('instadl');
+    }
+
+    async function copyLinkSilent(text) {
+      if (!text) return false;
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+    }
+
+    function openExternalUrl(url) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
 
     function openGeminiHub() {
@@ -1226,6 +1408,130 @@
     document.getElementById('hubBackBtn').addEventListener('click', goBackStep);
     document.getElementById('openGeminiApiCard').addEventListener('click', openGemini);
     document.getElementById('openGeminiOrigCard').addEventListener('click', openGeminiOriginal);
+    document.getElementById('videoDlHubBackBtn').addEventListener('click', goBackStep);
+    document.getElementById('fbDlBackBtn').addEventListener('click', goBackStep);
+    document.getElementById('instaDlBackBtn').addEventListener('click', goBackStep);
+    document.getElementById('openFbDlCard').addEventListener('click', openFbDl);
+    document.getElementById('openInstaDlCard').addEventListener('click', openInstaDl);
+
+    const VDL_LINKS_KEY = 'khushir_ghar_vdl_links_v1';
+    const DEFAULT_VDL_LINKS = {
+      fb: 'https://fdown.net/',
+      insta: 'https://fastdl.app/en3sr/instagram-reels-download'
+    };
+
+    function getVdlLinks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(VDL_LINKS_KEY) || '{}');
+        return {
+          fb: (saved.fb && String(saved.fb).trim()) || DEFAULT_VDL_LINKS.fb,
+          insta: (saved.insta && String(saved.insta).trim()) || DEFAULT_VDL_LINKS.insta
+        };
+      } catch (e) {
+        return { ...DEFAULT_VDL_LINKS };
+      }
+    }
+
+    function normalizeHttpUrl(raw) {
+      let u = String(raw || '').trim();
+      if (!u) return '';
+      if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+      return u;
+    }
+
+    function updateVdlConnectedLabels() {
+      const links = getVdlLinks();
+      const fbLbl = document.getElementById('fbConnectedLabel');
+      const inLbl = document.getElementById('instaConnectedLabel');
+      if (fbLbl) fbLbl.textContent = links.fb;
+      if (inLbl) inLbl.textContent = links.insta;
+    }
+
+    function loadVdlSettingsInputs() {
+      const links = getVdlLinks();
+      document.getElementById('fbSiteUrlInput').value = links.fb;
+      document.getElementById('instaSiteUrlInput').value = links.insta;
+    }
+
+    function openVdlSettings() {
+      prevView = 'videodl';
+      navigateTo('vdlsettings');
+    }
+
+    document.getElementById('videoDlSettingsBtn').addEventListener('click', openVdlSettings);
+    document.getElementById('videoDlSettingsBackBtn').addEventListener('click', goBackStep);
+    document.getElementById('saveVdlLinksBtn').addEventListener('click', () => {
+      const fb = normalizeHttpUrl(document.getElementById('fbSiteUrlInput').value);
+      const insta = normalizeHttpUrl(document.getElementById('instaSiteUrlInput').value);
+      if (!fb || !insta) {
+        showToast('দুটো লিংকই সঠিকভাবে দাও!');
+        return;
+      }
+      try {
+        localStorage.setItem(VDL_LINKS_KEY, JSON.stringify({ fb, insta }));
+      } catch (e) {}
+      updateVdlConnectedLabels();
+      showToast('দুটো লিংকই সেভ ও কানেক্ট হয়েছে ✓');
+    });
+    document.getElementById('resetVdlLinksBtn').addEventListener('click', () => {
+      try {
+        localStorage.setItem(VDL_LINKS_KEY, JSON.stringify(DEFAULT_VDL_LINKS));
+      } catch (e) {}
+      loadVdlSettingsInputs();
+      updateVdlConnectedLabels();
+      showToast('ডিফল্ট লিংক রিসেট হয়েছে ✓');
+    });
+
+    const fbUrlInput = document.getElementById('fbUrlInput');
+    document.getElementById('fbPasteBtn').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) { fbUrlInput.value = text.trim(); showToast('লিংক পেস্ট হয়েছে ✓'); }
+        else showToast('ক্লিপবোর্ড খালি আছে');
+      } catch (e) {
+        fbUrlInput.focus();
+        showToast('বক্সে লং-প্রেস করে পেস্ট করো');
+      }
+    });
+    document.getElementById('fbClearBtn').addEventListener('click', () => { fbUrlInput.value = ''; fbUrlInput.focus(); });
+    document.getElementById('fbDownloadBtn').addEventListener('click', async () => {
+      const url = fbUrlInput.value.trim();
+      if (!url) { showToast('আগে Facebook ভিডিওর লিংক বসাও!'); fbUrlInput.focus(); return; }
+      if (!/(facebook\.com|fb\.watch|fb\.com)/i.test(url)) {
+        showToast('সঠিক Facebook ভিডিওর লিংক দাও');
+        return;
+      }
+      const targetSite = getVdlLinks().fb;
+      const copied = await copyLinkSilent(url);
+      showToast(copied ? 'লিংক কপি হয়েছে — সাইটে পেস্ট করো!' : 'FB ডাউনলোডার খুলছে...');
+      setTimeout(() => openExternalUrl(targetSite), 300);
+    });
+
+    const instaUrlInput = document.getElementById('instaUrlInput');
+    document.getElementById('instaPasteBtn').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) { instaUrlInput.value = text.trim(); showToast('লিংক পেস্ট হয়েছে ✓'); }
+        else showToast('ক্লিপবোর্ড খালি আছে');
+      } catch (e) {
+        instaUrlInput.focus();
+        showToast('বক্সে লং-প্রেস করে পেস্ট করো');
+      }
+    });
+    document.getElementById('instaClearBtn').addEventListener('click', () => { instaUrlInput.value = ''; instaUrlInput.focus(); });
+    document.getElementById('instaFastDlBtn').addEventListener('click', async () => {
+      const url = instaUrlInput.value.trim();
+      if (!url) { showToast('আগে Instagram লিংক বসাও!'); instaUrlInput.focus(); return; }
+      if (!/instagram\.com/i.test(url)) {
+        showToast('সঠিক Instagram লিংক দাও');
+        return;
+      }
+      const targetSite = getVdlLinks().insta;
+      const copied = await copyLinkSilent(url);
+      const isDefaultFastDl = /fastdl\.app/i.test(targetSite);
+      showToast(copied ? 'লিংক কপি হয়েছে — ডাউনলোডার খুলছে...' : 'INSTA ডাউনলোডার খুলছে...');
+      setTimeout(() => openExternalUrl(isDefaultFastDl ? ('https://f-d.app/' + url) : targetSite), 250);
+    });
     document.getElementById('saveAllKeysBtn').addEventListener('click', () => {
       persistKeys();
       updateAllUI();
