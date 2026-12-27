@@ -53,7 +53,8 @@ dialog form{display:grid;gap:10px}
 <script>
 const $=id=>document.getElementById(id);
 let data=[],online=null,msg='লোড হচ্ছে…';
-const admin=new URLSearchParams(location.search).has('admin');
+// সরাসরি সবার জন্য এডিট/অ্যাড/মুছুন চালু (কোনো ?admin লাগবে না)
+const admin=true;
 let cat='সব',edit=null;
 const save=()=>{try{localStorage.setItem('promptGhor',JSON.stringify(data))}catch(e){alert('এই ব্রাউজারে সেভ হচ্ছে না')}publish()};
 const API='https://api.github.com/repos/babairoynetwork-ai/Khushir-tool/contents/prompts.json';
