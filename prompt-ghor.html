@@ -4,52 +4,238 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>প্রম্পট ঘর</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f7f4;color:#14211a;font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.5}
-header{background:#14643a;color:#fff;padding:18px}
-.w{max-width:560px;margin:auto}
-h1{margin:0;font-size:28px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#fefbf3;
+  --ink:#111111;
+  --card-y:#fff1a8;
+  --card-m:#c9f5d9;
+  --card-l:#e5d9ff;
+  --white:#ffffff;
+  --btn-yellow:#ffd84d;
+  --btn-mint:#86efac;
+  --shadow:3px 3px 0 #111111;
+  --shadow-sm:2px 2px 0 #111111;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Hind Siliguri",system-ui,sans-serif;
+  line-height:1.5;
+  padding-bottom:92px;
+}
+.w{max-width:560px;margin:auto;padding:0 14px}
+header{
+  background:var(--bg);
+  padding:14px 0 10px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:2px solid var(--ink);
+}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back-link{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;
+  background:var(--white);border:2px solid var(--ink);border-radius:999px;
+  padding:6px 12px;box-shadow:var(--shadow-sm);
+}
+.back-link:active{transform:translate(2px,2px);box-shadow:none}
+.title-wrap{margin:10px 0 10px}
+h1{margin:0;font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-0.3px}
+.sub{font-size:13px;color:#3f3f46;font-weight:600;margin-top:2px}
 input,select,textarea,button{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid #14643a;background:#fff;color:#14643a;padding:0 16px;font-weight:700}
-.on,.main{background:#14643a;color:#fff}
-input,select,textarea{width:100%;padding:11px 14px;border:1px solid #cddbd2;border-radius:12px;background:#fff;color:#14211a}
-main{padding:12px 16px 40px}
-#cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-article,dialog{background:#fff;border:1px solid #dbe5de;border-radius:16px;padding:14px}
-article{margin-bottom:10px}
-article h2{margin:0;font-size:18px}
-article small{color:#14643a;font-weight:700}
-article p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px;color:#46564c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.row{display:flex;gap:8px}
-.row .main{flex:1}
-.done{background:#dcefe2;color:#0b4527}
-dialog{width:min(92vw,480px)}
-dialog::backdrop{background:#0007}
+button{
+  cursor:pointer;
+  min-height:40px;
+  border-radius:12px;
+  border:2px solid var(--ink);
+  background:var(--white);
+  color:var(--ink);
+  padding:0 14px;
+  font-weight:700;
+  box-shadow:var(--shadow-sm);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+button:active{transform:translate(2px,2px);box-shadow:none}
+button:disabled{opacity:.6;cursor:not-allowed}
+.icon-pill{
+  width:40px;height:40px;min-height:40px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:999px;font-size:16px;
+}
+.search-wrap{position:relative}
+.search-wrap input{
+  width:100%;padding:10px 14px 10px 38px;
+  border:2px solid var(--ink);border-radius:14px;
+  background:var(--white);color:var(--ink);font-weight:600;
+  box-shadow:var(--shadow-sm);outline:none;
+}
+.search-icon{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  font-size:15px;pointer-events:none;
+}
+main{padding:14px 0 24px}
+#cats{
+  display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;
+  margin-bottom:8px;scrollbar-width:none;
+}
+#cats::-webkit-scrollbar{display:none}
+#cats button{
+  white-space:nowrap;border-radius:999px;padding:6px 14px;min-height:36px;font-size:14px;
+  background:var(--white);
+}
+#cats button.on{background:var(--btn-yellow)}
+article{
+  border:2px solid var(--ink);
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+article.pastel-0{background:var(--card-y)}
+article.pastel-1{background:var(--card-m)}
+article.pastel-2{background:var(--card-l)}
+.cat-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--white);border:2px solid var(--ink);border-radius:999px;
+  padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:8px;
+}
+article h2{margin:0 0 6px;font-size:19px;font-weight:700;line-height:1.25}
+.code-box{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;
+  line-height:1.45;
+  background:var(--white);
+  border:2px solid var(--ink);
+  border-radius:12px;
+  padding:10px;
+  margin:0 0 12px;
+  color:#1f2937;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.copy-btn{
+  flex:1;
+  background:var(--btn-mint);
+  color:var(--ink);
+  border-radius:12px;
+  min-height:42px;
+}
+article.pastel-1 .copy-btn{background:var(--btn-yellow)}
+.copy-btn.done{background:var(--ink);color:#ffffff}
+.action-icons{display:flex;gap:6px;flex-shrink:0}
+.mini-icon{
+  width:42px;height:42px;min-height:42px;padding:0;
+  border-radius:12px;background:var(--white);font-size:16px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.mini-icon.del-btn{color:#dc2626}
+.main{background:var(--btn-yellow);color:var(--ink)}
+#add.fab{
+  position:fixed;right:18px;bottom:20px;z-index:20;
+  width:58px;height:58px;min-height:58px;border-radius:50%;
+  background:var(--btn-yellow);color:var(--ink);
+  border:2.5px solid var(--ink);box-shadow:4px 4px 0 #111111;
+  font-size:30px;line-height:1;padding:0;
+  display:flex;align-items:center;justify-content:center;
+}
+#add.fab[hidden]{display:none}
+#pub{
+  background:var(--white);
+  border:2px solid var(--ink);
+  border-radius:18px;
+  padding:14px;
+  margin-top:16px;
+  box-shadow:var(--shadow);
+}
+#pub p{margin:0 0 8px;font-weight:600;font-size:13.5px}
+#pub input{
+  width:100%;padding:10px 12px;border:2px solid var(--ink);
+  border-radius:12px;background:var(--bg);color:var(--ink);
+}
+dialog{
+  width:min(92vw,480px);
+  background:var(--bg);
+  border:2.5px solid var(--ink);
+  border-radius:20px;
+  padding:16px;
+  box-shadow:5px 5px 0 #111111;
+}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin:0 0 10px;font-size:19px}
 dialog form{display:grid;gap:10px}
+dialog input,dialog textarea{
+  width:100%;padding:10px 12px;border:2px solid var(--ink);
+  border-radius:12px;background:var(--white);color:var(--ink);
+}
+dialog textarea{resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.empty-msg{
+  text-align:center;background:var(--white);border:2px solid var(--ink);
+  border-radius:16px;padding:18px;font-weight:600;box-shadow:var(--shadow-sm);
+}
 </style>
 </head>
 <body>
-<header><div class="w"><div style="display:flex;justify-content:space-between;align-items:center"><a href="index.html" style="color:#fff;padding:6px 0">← খুশির ঘর</a><button id="ref" type="button" style="border-color:#fff;border-radius:99px">↻ রিফ্রেশ</button></div><h1>প্রম্পট ঘর</h1><div>এক চাপে কপি, চ্যাটে পেস্ট</div>
-<input id="q" type="search" placeholder="প্রম্পট খুঁজুন…" aria-label="প্রম্পট খুঁজুন" style="margin-top:12px"></div></header>
+<header>
+  <div class="w">
+    <div class="top-row">
+      <a href="index.html" class="back-link">← খুশির ঘর</a>
+      <button id="ref" type="button" class="icon-pill" title="রিফ্রেশ" aria-label="রিফ্রেশ">↻</button>
+    </div>
+    <div class="title-wrap">
+      <h1>প্রম্পট ঘর ✨</h1>
+      <div class="sub">এক চাপে কপি, চ্যাটে পেস্ট</div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="q" type="search" placeholder="প্রম্পট খুঁজুন…" aria-label="প্রম্পট খুঁজুন">
+    </div>
+  </div>
+</header>
+
 <main class="w">
-<div id="cats"></div>
-<button id="add" class="main" hidden style="width:100%;margin-bottom:12px">+ নতুন প্রম্পট যোগ করুন</button>
-<div id="list"></div>
-<div id="pub" hidden style="margin-top:16px"><p id="state" role="status"></p>
-<div id="connect"><p>সেভ করলেই সবার কাছে পৌঁছাতে একবার GitHub টোকেন বসান।</p>
-<input id="tok" type="password" autocomplete="off" placeholder="GitHub টোকেন পেস্ট করুন" aria-label="GitHub টোকেন">
-<button id="link" class="main" style="width:100%;margin-top:8px">যুক্ত করুন</button></div>
-<div class="row" style="margin-top:8px"><button id="send" class="main">এখনই প্রকাশ করুন</button><button id="reset">অনলাইনেরটা আনুন</button></div>
-<button id="unlink" style="width:100%;margin-top:8px">এই ফোন থেকে টোকেন মুছুন</button></div>
+  <div id="cats"></div>
+  <div id="list"></div>
+
+  <div id="pub" hidden>
+    <p id="state" role="status"></p>
+    <div id="connect">
+      <p>সেভ করলেই সবার কাছে পৌঁছাতে একবার GitHub টোকেন বসান।</p>
+      <input id="tok" type="password" autocomplete="off" placeholder="GitHub টোকেন পেস্ট করুন" aria-label="GitHub টোকেন">
+      <button id="link" class="main" style="width:100%;margin-top:8px">যুক্ত করুন</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="send" class="main" style="flex:1">এখনই প্রকাশ করুন</button>
+      <button id="reset">অনলাইনেরটা আনুন</button>
+    </div>
+    <button id="unlink" style="width:100%;margin-top:8px">এই ফোন থেকে টোকেন মুছুন</button>
+  </div>
 </main>
-<dialog id="dlg"><form id="form">
-<input id="t" placeholder="প্রম্পটের নাম" required>
-<input id="c" placeholder="বিভাগ (যেমন: ভিডিও)" list="dl" required><datalist id="dl"></datalist>
-<textarea id="x" rows="7" placeholder="প্রম্পট লিখুন বা পেস্ট করুন" required></textarea>
-<div class="row"><button class="main">সেভ করুন</button><button type="button" id="cancel">বাতিল</button></div>
-</form></dialog>
+
+<button id="add" class="fab" hidden type="button" title="নতুন প্রম্পট যোগ করুন" aria-label="নতুন প্রম্পট যোগ করুন">+</button>
+
+<dialog id="dlg">
+  <form id="form">
+    <h3>প্রম্পট লিখুন</h3>
+    <input id="t" placeholder="প্রম্পটের নাম" required>
+    <input id="c" placeholder="বিভাগ (যেমন: ভিডিও)" list="dl" required><datalist id="dl"></datalist>
+    <textarea id="x" rows="7" placeholder="প্রম্পট লিখুন বা পেস্ট করুন" required></textarea>
+    <div class="row">
+      <button class="main" style="flex:1">💾 সেভ করুন</button>
+      <button type="button" id="cancel">বাতিল</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
 const $=id=>document.getElementById(id);
 let data=[],online=null,msg='লোড হচ্ছে…';
@@ -104,13 +290,28 @@ function render(){
  $('dl').replaceChildren(...cats.map(n=>{const o=el('option');o.value=n;return o}));
  const q=$('q').value.trim().toLowerCase();
  const shown=data.filter(p=>(cat==='সব'||p.c===cat)&&(p.t+' '+p.x).toLowerCase().includes(q));
- $('list').replaceChildren(...shown.map(p=>{
-  const a=el('article'),row=el('div','','row'),b=el('button','কপি করুন','main'),e=el('button','এডিট'),d=el('button','মুছুন');
-  b.onclick=async()=>{const ok=await copy(p.x);b.textContent=ok?'✓ কপি হয়েছে':'কপি হয়নি';b.className='main done';setTimeout(()=>{b.textContent='কপি করুন';b.className='main'},1500)};
-  e.onclick=()=>open_(p);
-  d.onclick=()=>{if(confirm('প্রম্পটটা মুছবেন?')){data=data.filter(x=>x!==p);save();render()}};
-  row.append(b);if(admin)row.append(e,d);a.append(el('small',p.c),el('h2',p.t),el('p',p.x),row);return a}));
- if(!shown.length)$('list').append(el('p',msg||'কোনো প্রম্পট পাওয়া যায়নি'));
+ $('list').replaceChildren(...shown.map((p,idx)=>{
+  const a=el('article','','pastel-'+(idx%3));
+  const badge=el('span',p.c,'cat-badge');
+  const title=el('h2',p.t);
+  const preview=el('p',p.x,'code-box');
+  const row=el('div','','row');
+  const b=el('button','কপি করুন','copy-btn');
+  b.onclick=async()=>{const ok=await copy(p.x);b.textContent=ok?'✓ কপি হয়েছে':'কপি হয়নি';b.className='copy-btn done';setTimeout(()=>{b.textContent='কপি করুন';b.className='copy-btn'},1500)};
+  row.append(b);
+  if(admin){
+   const icons=el('div','','action-icons');
+   const e=el('button','✏️','mini-icon');e.title='এডিট';e.setAttribute('aria-label','এডিট');
+   const d=el('button','🗑️','mini-icon del-btn');d.title='মুছুন';d.setAttribute('aria-label','মুছুন');
+   e.onclick=()=>open_(p);
+   d.onclick=()=>{if(confirm('প্রম্পটটা মুছবেন?')){data=data.filter(x=>x!==p);save();render()}};
+   icons.append(e,d);
+   row.append(icons);
+  }
+  a.append(badge,title,preview,row);
+  return a;
+ }));
+ if(!shown.length)$('list').append(el('p',msg||'কোনো প্রম্পট পাওয়া যায়নি','empty-msg'));
  if(admin){
   $('state').textContent=status||(JSON.stringify(data)===JSON.stringify(online)?'✓ সবাই এই তালিকাই দেখছে':'⚠ কিছু বদল এখনো প্রকাশ হয়নি।');
   $('connect').hidden=!!token;$('unlink').hidden=!token;
@@ -145,9 +346,9 @@ async function load(){
  return ok;
 }
 $('ref').onclick=async()=>{
- const b=$('ref');b.disabled=true;b.textContent='আনছে…';
- b.textContent=await load()?'✓ হয়েছে':'⚠ হয়নি';
- setTimeout(()=>{b.textContent='↻ রিফ্রেশ';b.disabled=false},1500);
+ const b=$('ref');b.disabled=true;b.textContent='…';
+ b.textContent=await load()?'✓':'⚠';
+ setTimeout(()=>{b.textContent='↻';b.disabled=false},1500);
 };
 load();
 </script>

@@ -548,6 +548,91 @@
 
 
 
+  <!-- Online Service View -->
+  <div class="sub-view" id="onlineServiceView">
+    <div class="sub-topbar">
+      <div class="sub-topbar-left">
+        <button class="icon-btn" id="onlineServiceBackBtn" type="button" aria-label="ফিরে যাও">←</button>
+        <div class="sub-title">Online Service</div>
+      </div>
+      <button class="icon-btn" id="onlineServiceSettingsBtn" type="button" title="সার্ভিস লিংক সেটিংস" aria-label="সার্ভিস লিংক সেটিংস">⚙️</button>
+    </div>
+    <div class="sub-body">
+      <div style="background:#fff;border:1px solid var(--card-border);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+        <span style="color:var(--text-sub);font-size:15px;">🔍</span>
+        <input id="osSearchInput" type="text" placeholder="Search services..." style="border:none;background:transparent;font-size:13.5px;width:100%;outline:none;color:var(--text-main);" />
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.4px;margin:2px 2px 10px;">ALL SERVICES</div>
+      <div class="grid" id="osGrid" style="margin-bottom:16px;"></div>
+      <div class="info-note" style="display:flex;gap:10px;align-items:flex-start;">
+        <span style="font-size:16px;line-height:1.2;">ℹ️</span>
+        <div>
+          <strong style="display:block;margin-bottom:2px;">Important Notice</strong>
+          Quick access to essential government and utility services. প্রতিটি সার্ভিসের লিংক ওপরে <strong>⚙️</strong> সেটিংস থেকে নিজের মতো বদলে বা নতুন লিংক যোগ করতে পারবে।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Individual Online Service Tab View (each service has its own ⚙️ Settings) -->
+  <div class="sub-view" id="onlineServiceItemView">
+    <div class="sub-topbar">
+      <div class="sub-topbar-left">
+        <button class="icon-btn" id="osItemBackBtn" type="button" aria-label="ফিরে যাও">←</button>
+        <div class="sub-title" id="osItemTitle">Service</div>
+      </div>
+      <button class="icon-btn" id="osItemSettingsBtn" type="button" title="এই ট্যাবের লিংক সেটিংস" aria-label="এই ট্যাবের লিংক সেটিংস">⚙️</button>
+    </div>
+    <div class="sub-body">
+      <div class="sub-card" style="text-align:center;">
+        <div class="icon-pill" id="osItemIcon" style="margin:0 auto 10px;width:58px;height:58px;font-size:28px;">🌐</div>
+        <h3 id="osItemHeading" style="font-size:18px;margin-bottom:6px;">Service</h3>
+        <p id="osItemUrlPreview" style="font-size:12.5px;word-break:break-all;margin-bottom:14px;"></p>
+        <button class="action-btn primary" id="osItemOpenBtn" type="button">🌐 পোর্টাল খোলো</button>
+      </div>
+
+      <div class="sub-card" id="osItemSettingsBox" style="display:none;">
+        <h3>⚙️ এই ট্যাবের লিংক সেটিংস</h3>
+        <label class="field-label" for="osItemNameInput">ট্যাবের নাম</label>
+        <input class="field-input" id="osItemNameInput" type="text" />
+        <label class="field-label" for="osItemUrlInput">আসল পোর্টালের লিংক</label>
+        <input class="field-input" id="osItemUrlInput" type="url" placeholder="https://..." autocomplete="off" />
+        <button class="action-btn primary" id="osItemSaveBtn" type="button">💾 সেভ করো</button>
+        <button class="action-btn outline" id="osItemDeleteBtn" type="button" style="color:#b91c1c;border-color:#fca5a5;">🗑️ এই সার্ভিসটি মুছুন</button>
+      </div>
+
+      <div class="info-note">
+        <strong>টিপস:</strong> ওপরে ডান দিকে <strong>⚙️</strong> বাটনে চাপ দিয়ে এই সার্ভিসের আসল পোর্টাল লিংক বসিয়ে সেভ করো—তারপর <strong>পোর্টাল খোলো</strong> চাপলেই সরাসরি ওই সাইট খুলবে।
+      </div>
+    </div>
+  </div>
+
+  <!-- Online Service Settings View -->
+  <div class="sub-view" id="onlineServiceSettingsView">
+    <div class="sub-topbar">
+      <div class="sub-topbar-left">
+        <button class="icon-btn" id="osSettingsBackBtn" type="button" aria-label="ফিরে যাও">←</button>
+        <div class="sub-title">Online Service সেটিংস</div>
+      </div>
+    </div>
+    <div class="sub-body">
+      <div class="info-note">
+        এখানে প্রতিটি সার্ভিসের নাম ও ওয়েবসাইট লিংক এডিট করতে পারবে বা নতুন কাস্টম সার্ভিস যোগ করতে পারবে। তোমার API Key-র সাথে এর কোনো সম্পর্ক নেই।
+      </div>
+      <div class="sub-card">
+        <h3>➕ নতুন কাস্টম সার্ভিস যোগ করো</h3>
+        <label class="field-label" for="osNewName">সার্ভিসের নাম</label>
+        <input class="field-input" id="osNewName" type="text" placeholder="যেমন: Banglarbhumi / Scholarship" />
+        <label class="field-label" for="osNewUrl">ওয়েবসাইট লিংক</label>
+        <input class="field-input" id="osNewUrl" type="url" placeholder="https://..." autocomplete="off" />
+        <button class="action-btn primary" id="osAddCustomBtn" type="button">➕ সার্ভিস যোগ করো</button>
+      </div>
+      <div id="osSettingsList"></div>
+      <button class="action-btn primary" id="osSaveAllBtn" type="button">💾 সব লিংক সেভ করো</button>
+      <button class="action-btn outline" id="osResetBtn" type="button">↻ ডিফল্ট সার্ভিসে রিসেট করো</button>
+    </div>
+  </div>
+
   <!-- Video Downloader Hub View (2 sub-tabs inside: FB Video Download & INSTA Video Download) -->
   <div class="sub-view" id="videoDlHubView">
     <div class="sub-topbar">
@@ -759,6 +844,7 @@
       { id: 'script', icon: '✍️', label: 'স্ক্রিপ্ট রাইটার', desc: 'স্ক্রিপ্ট লেখার টুল', href: './script-writer.html', soon: false },
       { id: 'prompt', icon: '📋', label: 'প্রম্পট ঘর', desc: 'প্রম্পট কালেকশন ও লাইব্রেরি', href: './prompt-ghor.html', soon: false },
       { id: 'videodl', icon: '⬇️', label: 'Video Downloader', desc: 'FB ও INSTA ভিডিও ডাউনলোড', soon: false, isVideoDl: true },
+      { id: 'onlinesvc', icon: '🌐', label: 'Online Service', desc: 'সরকারি ও ইউটিলিটি সার্ভিস', soon: false, isOnlineSvc: true },
       { id: 'gemini', icon: 'gemini', label: 'Google Gemini', desc: 'Gemini API ও Gemini অরিজিনাল', soon: false, isGemini: true }
     ];
 
@@ -808,6 +894,9 @@
     const fbDlView = document.getElementById('fbDlView');
     const instaDlView = document.getElementById('instaDlView');
     const videoDlSettingsView = document.getElementById('videoDlSettingsView');
+    const onlineServiceView = document.getElementById('onlineServiceView');
+    const onlineServiceSettingsView = document.getElementById('onlineServiceSettingsView');
+    const onlineServiceItemView = document.getElementById('onlineServiceItemView');
     const geminiView = document.getElementById('geminiView');
     const settingsView = document.getElementById('settingsView');
     const keySlotsContainer = document.getElementById('keySlotsContainer');
@@ -896,6 +985,12 @@
             <div class="label">${tab.label}</div>
           `;
           card.addEventListener('click', openVideoDlHub);
+        } else if (tab.isOnlineSvc) {
+          card.innerHTML = `
+            <div class="icon-pill">${tab.icon}</div>
+            <div class="label">${tab.label}</div>
+          `;
+          card.addEventListener('click', openOnlineService);
         } else {
           card.innerHTML = `
             <div class="icon-pill">${tab.icon}</div>
@@ -1143,6 +1238,9 @@
       fbDlView.classList.remove('open');
       instaDlView.classList.remove('open');
       videoDlSettingsView.classList.remove('open');
+      onlineServiceView.classList.remove('open');
+      onlineServiceSettingsView.classList.remove('open');
+      onlineServiceItemView.classList.remove('open');
     }
     let currentView = 'home';
 
@@ -1168,6 +1266,15 @@
       } else if (viewName === 'vdlsettings') {
         loadVdlSettingsInputs();
         videoDlSettingsView.classList.add('open');
+      } else if (viewName === 'onlinesvc') {
+        renderOnlineServices();
+        onlineServiceView.classList.add('open');
+      } else if (viewName === 'ossettings') {
+        renderOnlineServiceSettings();
+        onlineServiceSettingsView.classList.add('open');
+      } else if (viewName === 'ositem') {
+        renderOnlineServiceItem();
+        onlineServiceItemView.classList.add('open');
       }
     }
 
@@ -1208,6 +1315,130 @@
       if (tab.href) {
         window.location.href = tab.href;
       }
+    }
+
+    const ONLINE_SERVICES_KEY = 'khushir_ghar_online_services_v1';
+    const DEFAULT_ONLINE_SERVICES = [
+      { id: 'pan_aadhaar', icon: '🪪', label: 'PAN / Aadhaar', url: 'https://www.incometax.gov.in/iec/foportal/', isDefault: true },
+      { id: 'voter_ration', icon: '📄', label: 'Voter / Ration', url: 'https://voters.eci.gov.in/', isDefault: true },
+      { id: 'bill_pay', icon: '⚡', label: 'Bill Payment', url: '', isDefault: true },
+      { id: 'ticket_book', icon: '🚆', label: 'Ticket Booking', url: '', isDefault: true },
+      { id: 'govt_svc', icon: '🌐', label: 'Govt Services', url: '', isDefault: true }
+    ];
+
+    let onlineServices = DEFAULT_ONLINE_SERVICES.map(item => ({ ...item }));
+    try {
+      const savedOs = JSON.parse(localStorage.getItem(ONLINE_SERVICES_KEY) || 'null');
+      if (Array.isArray(savedOs) && savedOs.length) onlineServices = savedOs;
+    } catch (e) {}
+
+    function persistOnlineServices() {
+      try { localStorage.setItem(ONLINE_SERVICES_KEY, JSON.stringify(onlineServices)); } catch (e) {}
+    }
+
+    function openOnlineService() {
+      prevView = 'home';
+      navigateTo('onlinesvc');
+    }
+
+    let activeOsId = null;
+
+    function openOnlineServiceItem(id) {
+      activeOsId = id;
+      prevView = 'onlinesvc';
+      const box = document.getElementById('osItemSettingsBox');
+      if (box) box.style.display = 'none';
+      navigateTo('ositem');
+    }
+
+    function renderOnlineServiceItem() {
+      const svc = onlineServices.find(s => s.id === activeOsId);
+      if (!svc) { showViewInternal('onlinesvc'); return; }
+      document.getElementById('osItemTitle').textContent = svc.label || 'Service';
+      document.getElementById('osItemIcon').textContent = svc.icon || '🌐';
+      document.getElementById('osItemHeading').textContent = svc.label || 'Service';
+      const url = (svc.url || '').trim();
+      const preview = document.getElementById('osItemUrlPreview');
+      preview.textContent = url ? ('কানেক্টেড লিংক: ' + url) : 'এখনো কোনো পোর্টাল লিংক সেট করা হয়নি। ওপরে ⚙️ সেটিংস চাপো।';
+      document.getElementById('osItemNameInput').value = svc.label || '';
+      document.getElementById('osItemUrlInput').value = url;
+    }
+
+    function toggleOsItemSettings() {
+      const box = document.getElementById('osItemSettingsBox');
+      const isOpen = box.style.display === 'block';
+      box.style.display = isOpen ? 'none' : 'block';
+      if (!isOpen) document.getElementById('osItemUrlInput').focus();
+    }
+
+    function openOnlineServiceSettings() {
+      prevView = 'onlinesvc';
+      navigateTo('ossettings');
+    }
+
+    function renderOnlineServices() {
+      const grid = document.getElementById('osGrid');
+      const q = (document.getElementById('osSearchInput').value || '').trim().toLowerCase();
+      grid.innerHTML = '';
+      const filtered = onlineServices.filter(s => (s.label || '').toLowerCase().includes(q));
+      filtered.forEach(svc => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="icon-pill">${svc.icon || '🔗'}</div>
+          <div class="label"></div>
+        `;
+        card.querySelector('.label').textContent = svc.label;
+        card.addEventListener('click', () => {
+          openOnlineServiceItem(svc.id);
+        });
+        grid.appendChild(card);
+      });
+
+      const addCard = document.createElement('button');
+      addCard.type = 'button';
+      addCard.className = 'card';
+      addCard.innerHTML = `
+        <div class="icon-pill">＋</div>
+        <div class="label">Add Custom Link</div>
+      `;
+      addCard.addEventListener('click', openOnlineServiceSettings);
+      grid.appendChild(addCard);
+    }
+
+    function renderOnlineServiceSettings() {
+      const wrap = document.getElementById('osSettingsList');
+      wrap.innerHTML = '';
+      onlineServices.forEach((svc, idx) => {
+        const card = document.createElement('div');
+        card.className = 'sub-card';
+        card.innerHTML = `
+          <div class="key-head">
+            <span class="key-name">${svc.icon || '🔗'} <span class="os-head-title"></span></span>
+            <button class="mini-btn del" type="button" style="flex:0;padding:4px 10px;">মুছুন</button>
+          </div>
+          <label class="field-label">নাম</label>
+          <input class="field-input os-edit-label" type="text" />
+          <label class="field-label">ওয়েবসাইট লিংক</label>
+          <input class="field-input os-edit-url" type="url" placeholder="https://..." autocomplete="off" />
+        `;
+        card.querySelector('.os-head-title').textContent = svc.label;
+        const lblInput = card.querySelector('.os-edit-label');
+        const urlInput = card.querySelector('.os-edit-url');
+        lblInput.value = svc.label || '';
+        urlInput.value = svc.url || '';
+        lblInput.addEventListener('input', () => { onlineServices[idx].label = lblInput.value; });
+        urlInput.addEventListener('input', () => { onlineServices[idx].url = urlInput.value; });
+        card.querySelector('.del').addEventListener('click', () => {
+          onlineServices.splice(idx, 1);
+          persistOnlineServices();
+          renderOnlineServiceSettings();
+          renderOnlineServices();
+          showToast('সার্ভিস মুছে ফেলা হয়েছে');
+        });
+        wrap.appendChild(card);
+      });
     }
 
     function openVideoDlHub() {
@@ -1459,6 +1690,78 @@
     }
 
     document.getElementById('videoDlSettingsBtn').addEventListener('click', openVdlSettings);
+    document.getElementById('onlineServiceBackBtn').addEventListener('click', goBackStep);
+    document.getElementById('onlineServiceSettingsBtn').addEventListener('click', openOnlineServiceSettings);
+    document.getElementById('osSettingsBackBtn').addEventListener('click', goBackStep);
+    document.getElementById('osItemBackBtn').addEventListener('click', goBackStep);
+    document.getElementById('osItemSettingsBtn').addEventListener('click', toggleOsItemSettings);
+    document.getElementById('osItemOpenBtn').addEventListener('click', () => {
+      const svc = onlineServices.find(s => s.id === activeOsId);
+      if (!svc) return;
+      const u = (svc.url || '').trim();
+      if (!u) {
+        showToast('আগে ⚙️ সেটিংসে পোর্টাল লিংক বসিয়ে সেভ করো!');
+        document.getElementById('osItemSettingsBox').style.display = 'block';
+        document.getElementById('osItemUrlInput').focus();
+        return;
+      }
+      openExternalUrl(normalizeHttpUrl(u));
+    });
+    document.getElementById('osItemSaveBtn').addEventListener('click', () => {
+      const idx = onlineServices.findIndex(s => s.id === activeOsId);
+      if (idx < 0) return;
+      const newName = document.getElementById('osItemNameInput').value.trim();
+      const rawUrl = document.getElementById('osItemUrlInput').value.trim();
+      if (!newName) { showToast('ট্যাবের নাম দাও!'); return; }
+      onlineServices[idx].label = newName;
+      onlineServices[idx].url = rawUrl ? normalizeHttpUrl(rawUrl) : '';
+      persistOnlineServices();
+      renderOnlineServices();
+      renderOnlineServiceItem();
+      document.getElementById('osItemSettingsBox').style.display = 'none';
+      showToast('এই ট্যাবের লিংক সেভ হয়েছে ✓');
+    });
+    document.getElementById('osItemDeleteBtn').addEventListener('click', () => {
+      const idx = onlineServices.findIndex(s => s.id === activeOsId);
+      if (idx < 0) return;
+      if (!confirm('এই সার্ভিসটি মুছে ফেলবে?')) return;
+      onlineServices.splice(idx, 1);
+      persistOnlineServices();
+      renderOnlineServices();
+      showToast('সার্ভিস মুছে ফেলা হয়েছে');
+      goBackStep();
+    });
+    document.getElementById('osSearchInput').addEventListener('input', renderOnlineServices);
+    document.getElementById('osAddCustomBtn').addEventListener('click', () => {
+      const name = document.getElementById('osNewName').value.trim();
+      const url = normalizeHttpUrl(document.getElementById('osNewUrl').value);
+      if (!name || !url) { showToast('নাম ও লিংক দুটোই দাও!'); return; }
+      onlineServices.push({ id: 'custom_' + Date.now(), icon: '🔗', label: name, url, isDefault: false });
+      document.getElementById('osNewName').value = '';
+      document.getElementById('osNewUrl').value = '';
+      persistOnlineServices();
+      renderOnlineServiceSettings();
+      renderOnlineServices();
+      showToast('নতুন সার্ভিস যোগ হয়েছে ✓');
+    });
+    document.getElementById('osSaveAllBtn').addEventListener('click', () => {
+      onlineServices = onlineServices.map(s => ({
+        ...s,
+        label: String(s.label || '').trim() || 'Service',
+        url: s.url ? normalizeHttpUrl(s.url) : ''
+      }));
+      persistOnlineServices();
+      renderOnlineServiceSettings();
+      renderOnlineServices();
+      showToast('সব সার্ভিস লিংক সেভ হয়েছে ✓');
+    });
+    document.getElementById('osResetBtn').addEventListener('click', () => {
+      onlineServices = DEFAULT_ONLINE_SERVICES.map(item => ({ ...item }));
+      persistOnlineServices();
+      renderOnlineServiceSettings();
+      renderOnlineServices();
+      showToast('ডিফল্ট সার্ভিস রিসেট হয়েছে ✓');
+    });
     document.getElementById('videoDlSettingsBackBtn').addEventListener('click', goBackStep);
     document.getElementById('saveVdlLinksBtn').addEventListener('click', () => {
       const fb = normalizeHttpUrl(document.getElementById('fbSiteUrlInput').value);
