@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khushir-ghar-pwa-v8';
+const CACHE_NAME = 'khushir-ghar-pwa-v9';
 const APP_SHELL = [
   './',
   './index.html',
@@ -34,6 +34,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   if (req.url.includes('generativelanguage.googleapis.com')) return;
+  if (req.url.includes('api.github.com') || req.url.includes('raw.githubusercontent.com')) return;
 
   // Network-first for HTML/navigation so updates load immediately
   if (req.mode === 'navigate' || req.url.endsWith('.html') || req.url.endsWith('/')) {

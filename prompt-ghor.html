@@ -237,6 +237,15 @@ dialog textarea{resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Co
 </dialog>
 
 <script>
+// Keep-Alive shell back navigation support
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href="index.html"]');
+  if (link && window.parent && window.parent !== window) {
+    e.preventDefault();
+    window.parent.postMessage({ type: 'khushir:goHome' }, '*');
+  }
+});
+
 const $=id=>document.getElementById(id);
 let data=[],online=null,msg='লোড হচ্ছে…';
 // সরাসরি সবার জন্য এডিট/অ্যাড/মুছুন চালু (কোনো ?admin লাগবে না)
@@ -259,7 +268,6 @@ async function readRemote(){
  if(!Array.isArray(list))throw 0;
  return{list,sha:j.sha};
 }
-// একটার পর একটা পাঠানো হয়, যাতে দ্রুত দুবার সেভ করলেও সংঘর্ষ না হয়
 function publish(){queue=queue.then(send);return queue}
 async function send(){
  if(!token){status='⚠ এখনো প্রকাশ হয়নি। আগে নিচে টোকেন বসান।';return render()}
@@ -340,7 +348,6 @@ async function load(){
   msg='';ok=true}
  catch(e){msg='প্রম্পট লোড হয়নি। ইন্টারনেট দেখে পেজ রিফ্রেশ করুন।'}
  data=draft||(online?online.slice():data);
- // অনলাইন তালিকা না পেলে যোগ/ডাউনলোড বন্ধ, নইলে পুরোনো প্রম্পট হারাতে পারে
  if(admin&&(online||draft)){$('add').hidden=$('pub').hidden=false}
  render();
  return ok;

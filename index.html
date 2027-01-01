@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>খুশির ঘর</title>
+  <title>খুশির ঘর</title>
   <meta name="theme-color" content="#1b634d" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -108,7 +108,7 @@
     .search-box input::placeholder { color: rgba(255, 255, 255, 0.82); }
 
     /* Cards Grid */
-    .grid-wrap { padding: 0 14px 24px; margin-top: -12px; flex: 1; }
+    .grid-wrap { padding: 0 14px 92px; margin-top: -12px; flex: 1; }
     .section-label {
       font-size: 12.5px;
       font-weight: 700;
@@ -167,6 +167,28 @@
       padding: 2px 7px;
       border-radius: 999px;
     }
+    .live-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #166534;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .live-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #16a34a;
+    }
     .status-dot {
       position: absolute;
       top: 11px;
@@ -180,6 +202,61 @@
     .status-dot.connected { background: #16a34a; }
 
     .version-text { margin-top: 18px; font-size: 12px; color: var(--text-sub); text-align: center; }
+
+    /* Keep-Alive Open Tabs Switcher Bar (Pinned on Home) */
+    .open-tabs-bar {
+      display: none;
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 15;
+      background: rgba(19, 42, 35, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 8px 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .open-tabs-bar::-webkit-scrollbar { display: none; }
+    .open-tabs-bar.show { display: flex; }
+    .open-tabs-label {
+      color: #a7f3d0;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .tab-chip .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+    .tab-chip .close-x {
+      margin-left: 3px;
+      color: #fca5a5;
+      font-weight: 900;
+      padding: 0 2px;
+    }
 
     /* Sub Views */
     .sub-view {
@@ -195,29 +272,54 @@
     .sub-topbar {
       background: #ffffff;
       border-bottom: 1px solid var(--card-border);
-      padding: 12px 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-shrink: 0;
     }
-    .sub-topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sub-topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .sub-topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .icon-btn {
       border: none;
       background: var(--accent-soft);
       color: var(--accent);
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      font-size: 18px;
+      width: 35px;
+      height: 35px;
+      border-radius: 11px;
+      font-size: 17px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .sub-title { font-size: 16.5px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .icon-btn.danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .sub-title { font-size: 15.5px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Keep-Alive Iframe Container */
+    .keep-alive-frames {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #fff;
+    }
+    .ka-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+      background: #fff;
+    }
+    .ka-frame.active { display: block; }
 
     .sub-body { flex: 1; padding: 14px; overflow-y: auto; }
     .sub-card {
@@ -469,7 +571,7 @@
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 70px;
       left: 50%;
       transform: translateX(-50%) translateY(10px);
       background: #111827;
@@ -484,7 +586,7 @@
       white-space: nowrap;
       z-index: 50;
     }
-        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .install-banner {
       display: none;
       margin: 0 14px 12px;
@@ -521,7 +623,7 @@
           <div class="brand-badge">🏠</div>
           <div>
             <div class="app-title">খুশির ঘর</div>
-            <div class="app-sub">তোমার অল-ইন-ওয়ান AI স্টুডিও</div>
+            <div class="app-sub">তোমার অল-ইন-ওয়ান AI স্টুডিও</div>
           </div>
         </div>
         <button class="api-chip warn" id="headerApiChip" type="button">● API সেট নেই</button>
@@ -538,15 +640,35 @@
         <span id="tabCountText">৮টি ট্যাব</span>
       </div>
       <div class="grid" id="cardsGrid"></div>
-            <div class="version-text">Version 8 · অটো ৩-হুক স্ক্রিপ্ট রাইটার + আসল ৫টি টুলস + Gemini হাব</div>
+      <div class="version-text">Version 9 · Keep-Alive মাল্টি-ট্যাব + ৫টি টুলস + Online Service + Gemini হাব</div>
     </div>
+
     <div class="install-banner" id="installBanner">
       <span>📲 ফোনে অ্যাপ হিসেবে ইনস্টল করো</span>
       <button class="install-btn" id="installAppBtn" type="button">Install</button>
     </div>
+
+    <!-- Sticky Open Tabs Switcher (only shown when 1+ tab is kept alive in background) -->
+    <div class="open-tabs-bar" id="openTabsBar">
+      <span class="open-tabs-label">খোলা ট্যাব:</span>
+      <div id="openTabsList" style="display:flex;gap:6px;align-items:center;"></div>
+    </div>
   </div>
 
-
+  <!-- Keep-Alive Module Shell (keeps all opened HTML tools alive in memory!) -->
+  <div class="sub-view" id="moduleShell">
+    <div class="sub-topbar">
+      <div class="sub-topbar-left">
+        <button class="icon-btn" id="moduleBackBtn" type="button" title="হোমে ফিরুন (কাজ সেভ থাকবে)" aria-label="হোমে ফিরুন">←</button>
+        <div class="sub-title" id="moduleShellTitle">টুলস</div>
+      </div>
+      <div class="sub-topbar-right">
+        <button class="icon-btn" id="moduleReloadBtn" type="button" title="এই ট্যাব রিফ্রেশ করো" aria-label="রিফ্রেশ">↻</button>
+        <button class="icon-btn danger" id="moduleCloseBtn" type="button" title="এই ট্যাব পুরো বন্ধ করো" aria-label="ট্যাব বন্ধ">✕</button>
+      </div>
+    </div>
+    <div class="keep-alive-frames" id="keepAliveFrames"></div>
+  </div>
 
   <!-- Online Service View -->
   <div class="sub-view" id="onlineServiceView">
@@ -574,7 +696,7 @@
     </div>
   </div>
 
-  <!-- Individual Online Service Tab View (each service has its own ⚙️ Settings) -->
+  <!-- Individual Online Service Tab View -->
   <div class="sub-view" id="onlineServiceItemView">
     <div class="sub-topbar">
       <div class="sub-topbar-left">
@@ -602,7 +724,7 @@
       </div>
 
       <div class="info-note">
-        <strong>টিপস:</strong> ওপরে ডান দিকে <strong>⚙️</strong> বাটনে চাপ দিয়ে এই সার্ভিসের আসল পোর্টাল লিংক বসিয়ে সেভ করো—তারপর <strong>পোর্টাল খোলো</strong> চাপলেই সরাসরি ওই সাইট খুলবে।
+        <strong>টিপস:</strong> ওপরে ডান দিকে <strong>⚙️</strong> বাটনে চাপ দিয়ে এই সার্ভিসের আসল পোর্টাল লিংক বসিয়ে সেভ করো—তারপর <strong>পোর্টাল খোলো</strong> চাপলেই সরাসরি ওই সাইট খুলবে।
       </div>
     </div>
   </div>
@@ -617,13 +739,13 @@
     </div>
     <div class="sub-body">
       <div class="info-note">
-        এখানে প্রতিটি সার্ভিসের নাম ও ওয়েবসাইট লিংক এডিট করতে পারবে বা নতুন কাস্টম সার্ভিস যোগ করতে পারবে। তোমার API Key-র সাথে এর কোনো সম্পর্ক নেই।
+        এখানে প্রতিটি সার্ভিসের নাম ও ওয়েবসাইট লিংক এডিট করতে পারবে বা নতুন কাস্টম সার্ভিস যোগ করতে পারবে। তোমার API Key-র সাথে এর কোনো সম্পর্ক নেই।
       </div>
       <div class="sub-card">
         <h3>➕ নতুন কাস্টম সার্ভিস যোগ করো</h3>
         <label class="field-label" for="osNewName">সার্ভিসের নাম</label>
         <input class="field-input" id="osNewName" type="text" placeholder="যেমন: Banglarbhumi / Scholarship" />
-        <label class="field-label" for="osNewUrl">ওয়েবসাইট লিংক</label>
+        <label class="field-label" for="osNewUrl">ওয়েবসাইট লিংক</label>
         <input class="field-input" id="osNewUrl" type="url" placeholder="https://..." autocomplete="off" />
         <button class="action-btn primary" id="osAddCustomBtn" type="button">➕ সার্ভিস যোগ করো</button>
       </div>
@@ -633,7 +755,7 @@
     </div>
   </div>
 
-  <!-- Video Downloader Hub View (2 sub-tabs inside: FB Video Download & INSTA Video Download) -->
+  <!-- Video Downloader Hub View -->
   <div class="sub-view" id="videoDlHubView">
     <div class="sub-topbar">
       <div class="sub-topbar-left">
@@ -657,7 +779,7 @@
       </div>
       <div class="sub-card">
         <h3>কীভাবে কাজ করে?</h3>
-        <p>Facebook বা Instagram থেকে ভিডিওর লিংক কপি করে ভেতরে পেস্ট করো। তোমার লিংক অটো-কপি হয়ে ডাউনলোডার সাইটে খুলে যাবে—সেখান থেকে সহজেই HD বা SD-তে সেভ করতে পারবে।</p>
+        <p>Facebook বা Instagram থেকে ভিডিওর লিংক কপি করে ভেতরে পেস্ট করো। তোমার লিংক অটো-কপি হয়ে ডাউনলোডার সাইটে খুলে যাবে—সেখান থেকে সহজেই HD বা SD-তে সেভ করতে পারবে।</p>
       </div>
     </div>
   </div>
@@ -673,18 +795,18 @@
     <div class="sub-body">
       <div class="sub-card">
         <h3>📘 Facebook ভিডিও ডাউনলোড</h3>
-        <p>Facebook ভিডিও, রিল বা শেয়ার লিংক নিচে পেস্ট করো (শুধু পাবলিক ভিডিও কাজ করবে)।</p>
+        <p>Facebook ভিডিও, রিল বা শেয়ার লিংক নিচে পেস্ট করো (শুধু পাবলিক ভিডিও কাজ করবে)।</p>
         <label class="field-label" for="fbUrlInput">Facebook ভিডিওর লিংক</label>
         <input class="field-input" id="fbUrlInput" type="url" placeholder="https://www.facebook.com/..." autocomplete="off" />
         <div class="slot-actions">
           <button class="mini-btn reset" id="fbPasteBtn" type="button">📋 পেস্ট</button>
-          <button class="mini-btn del" id="fbClearBtn" type="button">✕ ক্লিয়ার</button>
+          <button class="mini-btn del" id="fbClearBtn" type="button">✕ ক্লিয়ার</button>
         </div>
         <button class="action-btn primary" id="fbDownloadBtn" type="button">⬇️ ডাউনলোড করো</button>
         <p style="margin-top:10px;font-size:12px;color:#5b726a;">কানেক্টেড লিংক: <strong id="fbConnectedLabel"></strong></p>
       </div>
       <div class="info-note">
-        <strong>টিপস:</strong> বাটন চাপলে ভিডিওর লিংক অটো কপি হয়ে তোমার সেভ করা FB ডাউনলোডার লিংক নতুন ট্যাবে খুলবে—সেখানে পেস্ট করে <strong>Download</strong> চাপো। লিংক বদলাতে আগের পেজের <strong>⚙️</strong> সেটিংসে যাও।
+        <strong>টিপস:</strong> বাটন চাপলে ভিডিওর লিংক অটো কপি হয়ে তোমার সেভ করা FB ডাউনলোডার লিংক নতুন ট্যাবে খুলবে—সেখানে পেস্ট করে <strong>Download</strong> চাপো। লিংক বদলাতে আগের পেজের <strong>⚙️</strong> সেটিংসে যাও।
       </div>
     </div>
   </div>
@@ -700,23 +822,23 @@
     <div class="sub-body">
       <div class="sub-card">
         <h3>📸 Instagram ভিডিও ও রিল ডাউনলোড</h3>
-        <p>Instagram Reel, পোস্ট ভিডিও বা শেয়ার লিংক নিচে পেস্ট করো (শুধু পাবলিক অ্যাকাউন্ট)।</p>
+        <p>Instagram Reel, পোস্ট ভিডিও বা শেয়ার লিংক নিচে পেস্ট করো (শুধু পাবলিক অ্যাকাউন্ট)।</p>
         <label class="field-label" for="instaUrlInput">Instagram লিংক</label>
         <input class="field-input" id="instaUrlInput" type="url" placeholder="https://www.instagram.com/reel/..." autocomplete="off" />
         <div class="slot-actions">
           <button class="mini-btn reset" id="instaPasteBtn" type="button">📋 পেস্ট</button>
-          <button class="mini-btn del" id="instaClearBtn" type="button">✕ ক্লিয়ার</button>
+          <button class="mini-btn del" id="instaClearBtn" type="button">✕ ক্লিয়ার</button>
         </div>
         <button class="action-btn primary" id="instaFastDlBtn" type="button">⬇️ ডাউনলোড করো</button>
         <p style="margin-top:10px;font-size:12px;color:#5b726a;">কানেক্টেড লিংক: <strong id="instaConnectedLabel"></strong></p>
       </div>
       <div class="info-note">
-        <strong>টিপস:</strong> বাটন চাপলে ভিডিওর লিংক অটো কপি হয়ে তোমার সেভ করা INSTA ডাউনলোডার লিংক নতুন ট্যাবে খুলবে। লিংক বদলাতে আগের পেজের <strong>⚙️</strong> সেটিংসে যাও।
+        <strong>টিপস:</strong> বাটন চাপলে ভিডিওর লিংক অটো কপি হয়ে তোমার সেভ করা INSTA ডাউনলোডার লিংক নতুন ট্যাবে খুলবে। লিংক বদলাতে আগের পেজের <strong>⚙️</strong> সেটিংসে যাও।
       </div>
     </div>
   </div>
 
-  <!-- Video Downloader Settings View (Editable FB & INSTA links) -->
+  <!-- Video Downloader Settings View -->
   <div class="sub-view" id="videoDlSettingsView">
     <div class="sub-topbar">
       <div class="sub-topbar-left">
@@ -726,15 +848,15 @@
     </div>
     <div class="sub-body">
       <div class="info-note">
-        এখানে Facebook ও Instagram ভিডিও ডাউনলোডের জন্য নিজের পছন্দের ওয়েবসাইট লিংক বসিয়ে সেভ করো। সেভ করলে ওই লিংকগুলো সরাসরি দুটো ট্যাবের সাথে কানেক্ট থাকবে।
+        এখানে Facebook ও Instagram ভিডিও ডাউনলোডের জন্য নিজের পছন্দের ওয়েবসাইট লিংক বসিয়ে সেভ করো। সেভ করলে ওই লিংকগুলো সরাসরি দুটো ট্যাবের সাথে কানেক্ট থাকবে।
       </div>
       <div class="sub-card">
         <h3>📘 FB Video Download লিংক</h3>
-        <label class="field-label" for="fbSiteUrlInput">ডাউনলোডার ওয়েবসাইট লিংক</label>
+        <label class="field-label" for="fbSiteUrlInput">ডাউনলোডার ওয়েবসাইট লিংক</label>
         <input class="field-input" id="fbSiteUrlInput" type="url" placeholder="https://fdown.net/" autocomplete="off" />
 
         <h3 style="margin-top:16px;">📸 INSTA Video Download লিংক</h3>
-        <label class="field-label" for="instaSiteUrlInput">ডাউনলোডার ওয়েবসাইট লিংক</label>
+        <label class="field-label" for="instaSiteUrlInput">ডাউনলোডার ওয়েবসাইট লিংক</label>
         <input class="field-input" id="instaSiteUrlInput" type="url" placeholder="https://fastdl.app/en3sr/instagram-reels-download" autocomplete="off" />
 
         <button class="action-btn primary" id="saveVdlLinksBtn" type="button">💾 লিংক সেভ করো</button>
@@ -743,12 +865,12 @@
     </div>
   </div>
 
-  <!-- Google Gemini Hub View (2 sub-tabs inside: Gemini API & Gemini অরিজিনাল) -->
+  <!-- Google Gemini Hub View -->
   <div class="sub-view" id="geminiHubView">
     <div class="sub-topbar">
       <div class="sub-topbar-left">
         <button class="icon-btn" id="hubBackBtn" type="button" aria-label="ফিরে যাও">←</button>
-        <div class="sub-title">Google Gemini <span style="font-size:11px;color:#1b634d;font-weight:700;">v8</span></div>
+        <div class="sub-title">Google Gemini <span style="font-size:11px;color:#1b634d;font-weight:700;">v9</span></div>
       </div>
     </div>
     <div class="sub-body">
@@ -756,28 +878,28 @@
         <button class="card gemini-card" id="openGeminiApiCard" type="button">
           <div class="icon-pill">🔑</div>
           <div class="label">Gemini API</div>
-          <div class="sub">৩-Key ও সেটিংস</div>
+          <div class="sub">Keep-Alive চ্যাট + ৩-Key</div>
         </button>
         <button class="card gemini-card" id="openGeminiOrigCard" type="button">
           <div class="icon-pill">✨</div>
           <div class="label">Gemini অরিজিনাল</div>
-          <div class="sub">Gmail লগইনসহ</div>
+          <div class="sub">আলাদা Chrome ট্যাব</div>
         </button>
       </div>
       <div class="sub-card">
-        <h3>কোনটায় কী পাবে?</h3>
-        <p><strong>Gemini API:</strong> লগইন ছাড়াই তোমার সেভ করা ৩টি API Key দিয়ে চ্যাট ও অটো-ফলব্যাক।</p>
-        <p style="margin-top:6px;"><strong>Gemini অরিজিনাল:</strong> Google সিকিউরিটির কারণে আসল <code>gemini.google.com</code> আলাদা Chrome ট্যাবে খুলবে—সেখানে Gmail লগইন করে ইমেজ আপলোড, ফাইল আপলোড, শেয়ারিং ও মেমোরি সব একইভাবে পাবে।</p>
+        <h3>কোনটায় কী পাবে?</h3>
+        <p><strong>Gemini API:</strong> লগইন ছাড়াই তোমার ৩টি API Key দিয়ে চ্যাট ও অটো-ফলব্যাক। অন্য টুলে গেলেও এই চ্যাট ব্যাকগ্রাউন্ডে <strong>চালু থাকবে</strong>—কাজ হারাবে না।</p>
+        <p style="margin-top:6px;"><strong>Gemini অরিজিনাল:</strong> Google সিকিউরিটির কারণে আসল <code>gemini.google.com</code> আলাদা Chrome ট্যাবে খুলবে—তাই ওখানে কাজ করলে আলাদা Chrome ট্যাব থেকে সুইচ করো।</p>
       </div>
     </div>
   </div>
 
-  <!-- Google Gemini Real API Chat View -->
+  <!-- Google Gemini Real API Chat View (naturally Keep-Alive in DOM!) -->
   <div class="sub-view" id="geminiView">
     <div class="sub-topbar">
       <div class="sub-topbar-left">
         <button class="icon-btn" id="geminiBackBtn" type="button" aria-label="ফিরে যাও">←</button>
-        <div class="sub-title">Gemini API <span style="font-size:11px;color:#1b634d;font-weight:700;">v8</span></div>
+        <div class="sub-title">Gemini API <span style="font-size:11px;color:#1b634d;font-weight:700;">v9</span></div>
       </div>
       <button class="icon-btn" id="geminiSettingsBtn" type="button" title="API Key সেটিংস" aria-label="API Key সেটিংস">⚙️</button>
     </div>
@@ -820,7 +942,7 @@
     </div>
     <div class="sub-body">
       <div class="info-note">
-        <strong>কীভাবে কাজ করে:</strong> প্রত্যেকে নিজের Gmail থেকে <strong>Google AI Studio (aistudio.google.com/apikey)</strong>-তে API Key বানিয়ে এখানে বসাও। কোনো লগইন লাগবে না। লিমিট শেষ (<strong>429</strong>) হলে নিজে থেকেই পরের কী চালু হবে।
+        <strong>কীভাবে কাজ করে:</strong> প্রত্যেকে নিজের Gmail থেকে <strong>Google AI Studio (aistudio.google.com/apikey)</strong>-তে API Key বানিয়ে এখানে বসাও। কোনো লগইন লাগবে না। লিমিট শেষ (<strong>429</strong>) হলে নিজে থেকেই পরের কী চালু হবে।
       </div>
 
       <div id="keySlotsContainer"></div>
@@ -834,7 +956,7 @@
 
   <script>
     const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-flash-latest'];
-    const GEMINI_MODEL = GEMINI_MODELS[0];
+    const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
     const STORAGE_KEY = 'khushir_ghar_api_keys_v2';
     const CHAT_HISTORY_KEY = 'khushir_ghar_chat_v2';
 
@@ -842,13 +964,13 @@
       { id: 'motion', icon: '🎬', label: 'মোশন ভিডিও মেকার', desc: 'মোশন ভিডিও মেকার টুল', href: './video-maker.html', soon: false },
       { id: 'srt', icon: '💬', label: 'SRT সাবটাইটেল', desc: 'SRT সাবটাইটেল জেনারেটর', href: './srt.html', soon: false },
       { id: 'script', icon: '✍️', label: 'স্ক্রিপ্ট রাইটার', desc: 'স্ক্রিপ্ট লেখার টুল', href: './script-writer.html', soon: false },
+      { id: 'imggen', icon: '🎨', label: 'ইমেজ জেনারেটর', desc: 'AI ছবি বানানোর টুল', href: './image-generator.html', soon: false },
       { id: 'prompt', icon: '📋', label: 'প্রম্পট ঘর', desc: 'প্রম্পট কালেকশন ও লাইব্রেরি', href: './prompt-ghor.html', soon: false },
       { id: 'videodl', icon: '⬇️', label: 'Video Downloader', desc: 'FB ও INSTA ভিডিও ডাউনলোড', soon: false, isVideoDl: true },
       { id: 'onlinesvc', icon: '🌐', label: 'Online Service', desc: 'সরকারি ও ইউটিলিটি সার্ভিস', soon: false, isOnlineSvc: true },
       { id: 'gemini', icon: 'gemini', label: 'Google Gemini', desc: 'Gemini API ও Gemini অরিজিনাল', soon: false, isGemini: true }
     ];
 
-    const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
     let keys = [
       { id: 1, email: '', key: '', model: DEFAULT_MODEL, limit: 100, used: 0, exhausted: false },
       { id: 2, email: '', key: '', model: DEFAULT_MODEL, limit: 100, used: 0, exhausted: false },
@@ -874,7 +996,7 @@
     } catch (e) {}
 
     let messages = [
-      { role: 'bot', text: 'নমস্কার বন্ধু! ⚙️ Settings-এ গিয়ে তোমার Gemini API Key (এবং কোন Gmail থেকে নেওয়া) সেভ করো, তারপর এখানেই সরাসরি কথা বলো!' }
+      { role: 'bot', text: 'নমস্কার বন্ধু! ⚙️ Settings-এ গিয়ে তোমার Gemini API Key (এবং কোন Gmail থেকে নেওয়া) সেভ করো, তারপর এখানেই সরাসরি কথা বলো!' }
     ];
     try {
       const savedChat = localStorage.getItem(CHAT_HISTORY_KEY);
@@ -886,9 +1008,19 @@
     let isSending = false;
     let toastTimer = null;
 
+    // Keep-Alive Registry: { [id]: { id, label, icon, frame } }
+    const openFrames = {};
+    let activeModuleId = null;
+    let geminiApiVisited = false;
+
     const cardsGrid = document.getElementById('cardsGrid');
     const tabCountText = document.getElementById('tabCountText');
     const headerApiChip = document.getElementById('headerApiChip');
+    const moduleShell = document.getElementById('moduleShell');
+    const moduleShellTitle = document.getElementById('moduleShellTitle');
+    const keepAliveFrames = document.getElementById('keepAliveFrames');
+    const openTabsBar = document.getElementById('openTabsBar');
+    const openTabsList = document.getElementById('openTabsList');
     const geminiHubView = document.getElementById('geminiHubView');
     const videoDlHubView = document.getElementById('videoDlHubView');
     const fbDlView = document.getElementById('fbDlView');
@@ -911,7 +1043,10 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(keys)); } catch (e) {}
     }
     function persistChat() {
-      try { const slim = messages.slice(-40).map(({ role, text, fileName }) => ({ role, text, fileName })); localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(slim)); } catch (e) {}
+      try {
+        const slim = messages.slice(-40).map(({ role, text, fileName }) => ({ role, text, fileName }));
+        localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(slim));
+      } catch (e) {}
     }
 
     function showToast(msg) {
@@ -943,6 +1078,40 @@
       `;
     }
 
+    function renderOpenTabsBar() {
+      const list = Object.values(openFrames);
+      const hasGemini = geminiApiVisited;
+      if (!list.length && !hasGemini) {
+        openTabsBar.classList.remove('show');
+        openTabsList.innerHTML = '';
+        return;
+      }
+      openTabsList.innerHTML = '';
+      list.forEach((entry) => {
+        const chip = document.createElement('div');
+        chip.className = 'tab-chip';
+        chip.innerHTML = `<span class="dot"></span><span>${entry.icon} ${entry.label}</span><span class="close-x" title="বন্ধ করো">×</span>`;
+        chip.addEventListener('click', (e) => {
+          if (e.target.classList.contains('close-x')) {
+            e.stopPropagation();
+            closeKeepAliveModule(entry.id);
+            return;
+          }
+          const tab = tabs.find((t) => t.id === entry.id);
+          if (tab) openModule(tab);
+        });
+        openTabsList.appendChild(chip);
+      });
+      if (hasGemini) {
+        const gChip = document.createElement('div');
+        gChip.className = 'tab-chip';
+        gChip.innerHTML = `<span class="dot"></span><span>🔑 Gemini API</span>`;
+        gChip.addEventListener('click', openGemini);
+        openTabsList.appendChild(gChip);
+      }
+      openTabsBar.classList.add('show');
+    }
+
     function updateAllUI() {
       const idx = getActiveKeyIndex();
       if (idx >= 0) {
@@ -959,6 +1128,7 @@
       }
       renderGrid();
       renderKeySlots();
+      renderOpenTabsBar();
     }
 
     function renderGrid() {
@@ -971,6 +1141,7 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'card' + (tab.soon ? ' coming-soon' : '') + (tab.isGemini ? ' gemini-card' : '');
+        const isLive = Boolean(openFrames[tab.id]);
         if (tab.isGemini) {
           card.innerHTML = `
             <span class="new-tag">নতুন</span>
@@ -993,6 +1164,7 @@
           card.addEventListener('click', openOnlineService);
         } else {
           card.innerHTML = `
+            ${isLive ? '<span class="live-badge">চালু</span>' : ''}
             <div class="icon-pill">${tab.icon}</div>
             <div class="label">${tab.label}</div>
             ${tab.soon ? '<div class="sub">শীঘ্রই আসছে</div>' : ''}
@@ -1029,7 +1201,7 @@
             <span class="key-name">Key ${k.id}</span>
             <span class="slot-badge ${badgeClass}">${badgeText}</span>
           </div>
-          <label class="field-label">কোন Gmail থেকে নেওয়া (লেবেল)</label>
+          <label class="field-label">কোন Gmail থেকে নেওয়া (লেবেল)</label>
           <input class="field-input" type="text" data-field="email" data-idx="${idx}" value="${k.email.replace(/"/g, '&quot;')}" placeholder="যেমন: myname@gmail.com" />
           <div class="two-col">
             <div>
@@ -1041,14 +1213,14 @@
               <input class="field-input" type="number" min="1" data-field="limit" data-idx="${idx}" value="${k.limit}" />
             </div>
           </div>
-          <label class="field-label">মডেলের নাম (ম্যানুয়ালি লেখো বা লিস্ট আনো)</label>
+          <label class="field-label">মডেলের নাম (ম্যানুয়ালি লেখো বা লিস্ট আনো)</label>
           <div class="two-col" style="grid-template-columns:1fr 112px;">
             <input class="field-input" type="text" data-field="model" data-idx="${idx}" value="${(k.model || DEFAULT_MODEL).replace(/"/g, '&quot;')}" placeholder="যেমন: gemini-3.5-flash-lite" />
             <button class="mini-btn reset" type="button" data-fetch-models="${idx}" style="height:36px;">মডেল লিস্ট আনো</button>
           </div>
           <div id="modelPickerWrap-${idx}" style="margin-top:6px;"></div>
           <div class="progress-meta">
-            <span>ইউজ হয়েছে: ${k.used} / ${k.limit}</span>
+            <span>ইউজ হয়েছে: ${k.used} / ${k.limit}</span>
             <span>বাকি: ${isEmpty ? '—' : remaining}</span>
           </div>
           <div class="progress-track">
@@ -1056,7 +1228,7 @@
           </div>
           <div class="slot-actions">
             <button class="mini-btn reset" type="button" data-reset="${idx}">↻ কাউন্ট রিসেট</button>
-            <button class="mini-btn del" type="button" data-clear="${idx}">ক্লিয়ার</button>
+            <button class="mini-btn del" type="button" data-clear="${idx}">ক্লিয়ার</button>
           </div>
         `;
         keySlotsContainer.appendChild(card);
@@ -1082,7 +1254,7 @@
           keys[i].exhausted = false;
           persistKeys();
           updateAllUI();
-          showToast(`Key ${keys[i].id} রিসেট হয়েছে ✓`);
+          showToast(`Key ${keys[i].id} রিসেট হয়েছে ✓`);
         });
       });
 
@@ -1099,7 +1271,7 @@
           try {
             const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
             if (!res.ok) {
-              wrap.innerHTML = `<div style="font-size:11px;color:#b91c1c;">লিস্ট আনা যায়নি (এরর ${res.status})</div>`;
+              wrap.innerHTML = `<div style="font-size:11px;color:#b91c1c;">লিস্ট আনা যায়নি (এরর ${res.status})</div>`;
               return;
             }
             const data = await res.json();
@@ -1108,7 +1280,7 @@
               .map((m) => (m.name || '').replace(/^models\//, ''))
               .filter(Boolean);
             if (!list.length) {
-              wrap.innerHTML = '<div style="font-size:11px;color:#b91c1c;">কোনো চালু মডেল পাওয়া যায়নি।</div>';
+              wrap.innerHTML = '<div style="font-size:11px;color:#b91c1c;">কোনো চালু মডেল পাওয়া যায়নি।</div>';
               return;
             }
             const sel = document.createElement('select');
@@ -1125,7 +1297,7 @@
             wrap.innerHTML = '';
             wrap.appendChild(sel);
           } catch (err) {
-            wrap.innerHTML = '<div style="font-size:11px;color:#b91c1c;">নেটওয়ার্ক এরর — আবার চেষ্টা করো।</div>';
+            wrap.innerHTML = '<div style="font-size:11px;color:#b91c1c;">নেটওয়ার্ক এরর — আবার চেষ্টা করো।</div>';
           }
         });
       });
@@ -1136,12 +1308,12 @@
           keys[i] = { id: i + 1, email: '', key: '', model: DEFAULT_MODEL, limit: 100, used: 0, exhausted: false };
           persistKeys();
           updateAllUI();
-          showToast(`Key ${i + 1} মুছে ফেলা হয়েছে`);
+          showToast(`Key ${i + 1} মুছে ফেলা হয়েছে`);
         });
       });
     }
 
-    let pendingAttachment = null; // { name, mimeType, base64, isImage, textContent }
+    let pendingAttachment = null;
     const attachPreview = document.getElementById('attachPreview');
     const attachThumb = document.getElementById('attachThumb');
     const attachMeta = document.getElementById('attachMeta');
@@ -1231,6 +1403,7 @@
     }
 
     function closeAllViews() {
+      moduleShell.classList.remove('open');
       geminiHubView.classList.remove('open');
       geminiView.classList.remove('open');
       settingsView.classList.remove('open');
@@ -1242,14 +1415,30 @@
       onlineServiceSettingsView.classList.remove('open');
       onlineServiceItemView.classList.remove('open');
     }
+
     let currentView = 'home';
+
+    function showModuleInternal(moduleId) {
+      const entry = openFrames[moduleId];
+      if (!entry) return;
+      Object.values(openFrames).forEach((item) => {
+        item.frame.classList.toggle('active', item.id === moduleId);
+      });
+      activeModuleId = moduleId;
+      moduleShellTitle.textContent = `${entry.icon} ${entry.label}`;
+      moduleShell.classList.add('open');
+    }
 
     function showViewInternal(viewName) {
       closeAllViews();
       currentView = viewName;
-      if (viewName === 'hub') {
+      if (viewName.startsWith('mod:')) {
+        const modId = viewName.slice(4);
+        showModuleInternal(modId);
+      } else if (viewName === 'hub') {
         geminiHubView.classList.add('open');
       } else if (viewName === 'gemini') {
+        geminiApiVisited = true;
         renderMessages();
         geminiView.classList.add('open');
       } else if (viewName === 'settings') {
@@ -1276,12 +1465,14 @@
         renderOnlineServiceItem();
         onlineServiceItemView.classList.add('open');
       }
+      renderGrid();
+      renderOpenTabsBar();
     }
 
     function navigateTo(viewName) {
       if (currentView !== viewName) {
         try {
-          history.pushState({ view: viewName, prev: currentView }, '', '#' + viewName);
+          history.pushState({ view: viewName, prev: currentView }, '', '#' + viewName.replace(':', '-'));
         } catch (e) {}
       }
       showViewInternal(viewName);
@@ -1310,13 +1501,63 @@
       try { history.replaceState({ view: 'home' }, '', '#home'); } catch (e) {}
     }
 
-    function openModule(tab) {
+    function ensureKeepAliveFrame(tab, onLoadPayload) {
+      let entry = openFrames[tab.id];
+      if (!entry) {
+        const frame = document.createElement('iframe');
+        frame.className = 'ka-frame';
+        frame.src = tab.href;
+        frame.title = tab.label;
+        frame.setAttribute('allow', 'clipboard-read; clipboard-write; microphone; camera');
+        if (onLoadPayload) {
+          frame.addEventListener('load', () => {
+            try { frame.contentWindow.postMessage(onLoadPayload, '*'); } catch (e) {}
+          }, { once: true });
+        }
+        keepAliveFrames.appendChild(frame);
+        entry = { id: tab.id, label: tab.label, icon: tab.icon, frame };
+        openFrames[tab.id] = entry;
+      } else if (onLoadPayload) {
+        try { entry.frame.contentWindow.postMessage(onLoadPayload, '*'); } catch (e) {}
+      }
+      return entry;
+    }
+
+    function openModule(tab, payload) {
       if (tab.soon) { showToast('"' + tab.label + '" — শীঘ্রই আসছে!'); return; }
-      if (tab.href) {
-        window.location.href = tab.href;
+      if (!tab.href) return;
+      ensureKeepAliveFrame(tab, payload ? { type: 'khushir:loadSrt', payload } : null);
+      navigateTo('mod:' + tab.id);
+    }
+
+    function closeKeepAliveModule(modId) {
+      const entry = openFrames[modId];
+      if (!entry) return;
+      entry.frame.remove();
+      delete openFrames[modId];
+      if (activeModuleId === modId) activeModuleId = null;
+      showToast(`"${entry.label}" ট্যাব বন্ধ করা হয়েছে`);
+      if (currentView === 'mod:' + modId) {
+        goHome();
+      } else {
+        renderGrid();
+        renderOpenTabsBar();
       }
     }
 
+    // Listen to child iframe messages (Back to Home + Script Writer -> SRT jump)
+    window.addEventListener('message', (e) => {
+      const data = e.data;
+      if (!data || typeof data !== 'object') return;
+      if (data.type === 'khushir:goHome') {
+        goHome();
+      } else if (data.type === 'khushir:openModule' && data.id) {
+        const tab = tabs.find((t) => t.id === data.id);
+        if (tab) openModule(tab, data.payload || null);
+      }
+    });
+
+    // Online Service
     const ONLINE_SERVICES_KEY = 'khushir_ghar_online_services_v1';
     const DEFAULT_ONLINE_SERVICES = [
       { id: 'pan_aadhaar', icon: '🪪', label: 'PAN / Aadhaar', url: 'https://www.incometax.gov.in/iec/foportal/', isDefault: true },
@@ -1359,7 +1600,7 @@
       document.getElementById('osItemHeading').textContent = svc.label || 'Service';
       const url = (svc.url || '').trim();
       const preview = document.getElementById('osItemUrlPreview');
-      preview.textContent = url ? ('কানেক্টেড লিংক: ' + url) : 'এখনো কোনো পোর্টাল লিংক সেট করা হয়নি। ওপরে ⚙️ সেটিংস চাপো।';
+      preview.textContent = url ? ('কানেক্টেড লিংক: ' + url) : 'এখনো কোনো পোর্টাল লিংক সেট করা হয়নি। ওপরে ⚙️ সেটিংস চাপো।';
       document.getElementById('osItemNameInput').value = svc.label || '';
       document.getElementById('osItemUrlInput').value = url;
     }
@@ -1390,9 +1631,7 @@
           <div class="label"></div>
         `;
         card.querySelector('.label').textContent = svc.label;
-        card.addEventListener('click', () => {
-          openOnlineServiceItem(svc.id);
-        });
+        card.addEventListener('click', () => openOnlineServiceItem(svc.id));
         grid.appendChild(card);
       });
 
@@ -1420,7 +1659,7 @@
           </div>
           <label class="field-label">নাম</label>
           <input class="field-input os-edit-label" type="text" />
-          <label class="field-label">ওয়েবসাইট লিংক</label>
+          <label class="field-label">ওয়েবসাইট লিংক</label>
           <input class="field-input os-edit-url" type="url" placeholder="https://..." autocomplete="off" />
         `;
         card.querySelector('.os-head-title').textContent = svc.label;
@@ -1435,26 +1674,15 @@
           persistOnlineServices();
           renderOnlineServiceSettings();
           renderOnlineServices();
-          showToast('সার্ভিস মুছে ফেলা হয়েছে');
+          showToast('সার্ভিস মুছে ফেলা হয়েছে');
         });
         wrap.appendChild(card);
       });
     }
 
-    function openVideoDlHub() {
-      prevView = 'home';
-      navigateTo('videodl');
-    }
-
-    function openFbDl() {
-      prevView = 'videodl';
-      navigateTo('fbdl');
-    }
-
-    function openInstaDl() {
-      prevView = 'videodl';
-      navigateTo('instadl');
-    }
+    function openVideoDlHub() { prevView = 'home'; navigateTo('videodl'); }
+    function openFbDl() { prevView = 'videodl'; navigateTo('fbdl'); }
+    function openInstaDl() { prevView = 'videodl'; navigateTo('instadl'); }
 
     async function copyLinkSilent(text) {
       if (!text) return false;
@@ -1488,30 +1716,10 @@
       a.remove();
     }
 
-    function openGeminiHub() {
-      prevView = 'home';
-      navigateTo('hub');
-    }
-
-    function openGemini() {
-      prevView = 'hub';
-      navigateTo('gemini');
-    }
-
-    function openGeminiOriginal() {
-      const a = document.createElement('a');
-      a.href = 'https://gemini.google.com';
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-
-    function openSettings(from) {
-      prevView = from || currentView || 'home';
-      navigateTo('settings');
-    }
+    function openGeminiHub() { prevView = 'home'; navigateTo('hub'); }
+    function openGemini() { prevView = 'hub'; navigateTo('gemini'); }
+    function openGeminiOriginal() { openExternalUrl('https://gemini.google.com'); }
+    function openSettings(from) { prevView = from || currentView || 'home'; navigateTo('settings'); }
 
     async function callGeminiWithFallback(promptText, attachment) {
       const tried = new Set();
@@ -1524,48 +1732,36 @@
           }
         }
         if (idx === -1) {
-          throw new Error('সব API Key শেষ বা সেট করা নেই। Settings-এ গিয়ে নতুন কী বসাও বা রিসেট করো।');
+          throw new Error('সব API Key শেষ বা সেট করা নেই। Settings-এ গিয়ে নতুন কী বসাও বা রিসেট করো।');
         }
         tried.add(idx);
         const slot = keys[idx];
         const manualModel = (slot.model || '').trim() || DEFAULT_MODEL;
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(manualModel)}:generateContent?key=${encodeURIComponent(slot.key.trim())}`;
-        let res = null;
-        let lastErrText = '';
-        let hitRateLimit = false;
 
-        {
-          res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{
-                parts: (() => {
-                  const parts = [];
-                  if (promptText) parts.push({ text: promptText });
-                  if (attachment) {
-                    if (attachment.textContent) {
-                      parts.push({ text: `Attached file (${attachment.name}):\n${attachment.textContent}` });
-                    } else if (attachment.base64) {
-                      parts.push({ inlineData: { mimeType: attachment.mimeType, data: attachment.base64 } });
-                    }
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: (() => {
+                const parts = [];
+                if (promptText) parts.push({ text: promptText });
+                if (attachment) {
+                  if (attachment.textContent) {
+                    parts.push({ text: `Attached file (${attachment.name}):\n${attachment.textContent}` });
+                  } else if (attachment.base64) {
+                    parts.push({ inlineData: { mimeType: attachment.mimeType, data: attachment.base64 } });
                   }
-                  if (!parts.length) parts.push({ text: 'এই ছবি বা ফাইলটি বিশ্লেষণ করে বাংলায় বলো।' });
-                  return parts;
-                })()
-              }]
-            })
-          });
+                }
+                if (!parts.length) parts.push({ text: 'এই ছবি বা ফাইলটি বিশ্লেষণ করে বাংলায় বলো।' });
+                return parts;
+              })()
+            }]
+          })
+        });
 
-          if (res.status === 429) {
-            hitRateLimit = true;
-          }
-          if (res.status === 404) {
-            lastErrText = await res.text();
-          }
-        }
-
-        if (hitRateLimit) {
+        if (res.status === 429) {
           slot.exhausted = true;
           slot.used = slot.limit;
           persistKeys();
@@ -1574,13 +1770,13 @@
           continue;
         }
 
-        if (!res || !res.ok) {
-          const errText = lastErrText || (res ? await res.text() : 'No response');
-          throw new Error(`Key ${slot.id} [${manualModel}] এরর (${res ? res.status : 'NET'}): ${errText.slice(0, 180)}`);
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`Key ${slot.id} [${manualModel}] এরর (${res.status}): ${errText.slice(0, 180)}`);
         }
 
         const data = await res.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'কোনো উত্তর পাওয়া যায়নি।';
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'কোনো উত্তর পাওয়া যায়নি।';
 
         slot.used += 1;
         if (slot.used >= slot.limit) slot.exhausted = true;
@@ -1601,7 +1797,7 @@
         return;
       }
 
-      const displayPrompt = text || (att && att.isImage ? 'এই ছবিটি দেখে বলো।' : 'এই ফাইলটি পড়ে সংক্ষেপে বলো।');
+      const displayPrompt = text || (att && att.isImage ? 'এই ছবিটি দেখে বলো।' : 'এই ফাইলটি পড়ে সংক্ষেপে বলো।');
       isSending = true;
       sendChatBtn.disabled = true;
       messages.push({
@@ -1618,7 +1814,7 @@
         const reply = await callGeminiWithFallback(displayPrompt, att);
         messages.push({ role: 'bot', text: reply });
       } catch (err) {
-        messages.push({ role: 'error', text: err.message || 'কানেকশন এরর হয়েছে।' });
+        messages.push({ role: 'error', text: err.message || 'কানেকশন এরর হয়েছে।' });
       } finally {
         isSending = false;
         sendChatBtn.disabled = false;
@@ -1627,10 +1823,23 @@
       }
     }
 
+    // Event bindings
     document.getElementById('searchInput').addEventListener('input', (e) => {
       searchQuery = e.target.value;
       renderGrid();
     });
+    document.getElementById('moduleBackBtn').addEventListener('click', goBackStep);
+    document.getElementById('moduleReloadBtn').addEventListener('click', () => {
+      if (!activeModuleId || !openFrames[activeModuleId]) return;
+      const entry = openFrames[activeModuleId];
+      entry.frame.src = entry.frame.src;
+      showToast(`"${entry.label}" রিফ্রেশ হচ্ছে...`);
+    });
+    document.getElementById('moduleCloseBtn').addEventListener('click', () => {
+      if (!activeModuleId) return;
+      closeKeepAliveModule(activeModuleId);
+    });
+
     headerApiChip.addEventListener('click', () => openSettings('home'));
     document.getElementById('geminiBackBtn').addEventListener('click', goBackStep);
     document.getElementById('geminiSettingsBtn').addEventListener('click', () => openSettings('gemini'));
@@ -1684,10 +1893,7 @@
       document.getElementById('instaSiteUrlInput').value = links.insta;
     }
 
-    function openVdlSettings() {
-      prevView = 'videodl';
-      navigateTo('vdlsettings');
-    }
+    function openVdlSettings() { prevView = 'videodl'; navigateTo('vdlsettings'); }
 
     document.getElementById('videoDlSettingsBtn').addEventListener('click', openVdlSettings);
     document.getElementById('onlineServiceBackBtn').addEventListener('click', goBackStep);
@@ -1700,7 +1906,7 @@
       if (!svc) return;
       const u = (svc.url || '').trim();
       if (!u) {
-        showToast('আগে ⚙️ সেটিংসে পোর্টাল লিংক বসিয়ে সেভ করো!');
+        showToast('আগে ⚙️ সেটিংসে পোর্টাল লিংক বসিয়ে সেভ করো!');
         document.getElementById('osItemSettingsBox').style.display = 'block';
         document.getElementById('osItemUrlInput').focus();
         return;
@@ -1719,7 +1925,7 @@
       renderOnlineServices();
       renderOnlineServiceItem();
       document.getElementById('osItemSettingsBox').style.display = 'none';
-      showToast('এই ট্যাবের লিংক সেভ হয়েছে ✓');
+      showToast('এই ট্যাবের লিংক সেভ হয়েছে ✓');
     });
     document.getElementById('osItemDeleteBtn').addEventListener('click', () => {
       const idx = onlineServices.findIndex(s => s.id === activeOsId);
@@ -1728,7 +1934,7 @@
       onlineServices.splice(idx, 1);
       persistOnlineServices();
       renderOnlineServices();
-      showToast('সার্ভিস মুছে ফেলা হয়েছে');
+      showToast('সার্ভিস মুছে ফেলা হয়েছে');
       goBackStep();
     });
     document.getElementById('osSearchInput').addEventListener('input', renderOnlineServices);
@@ -1742,7 +1948,7 @@
       persistOnlineServices();
       renderOnlineServiceSettings();
       renderOnlineServices();
-      showToast('নতুন সার্ভিস যোগ হয়েছে ✓');
+      showToast('নতুন সার্ভিস যোগ হয়েছে ✓');
     });
     document.getElementById('osSaveAllBtn').addEventListener('click', () => {
       onlineServices = onlineServices.map(s => ({
@@ -1753,14 +1959,14 @@
       persistOnlineServices();
       renderOnlineServiceSettings();
       renderOnlineServices();
-      showToast('সব সার্ভিস লিংক সেভ হয়েছে ✓');
+      showToast('সব সার্ভিস লিংক সেভ হয়েছে ✓');
     });
     document.getElementById('osResetBtn').addEventListener('click', () => {
       onlineServices = DEFAULT_ONLINE_SERVICES.map(item => ({ ...item }));
       persistOnlineServices();
       renderOnlineServiceSettings();
       renderOnlineServices();
-      showToast('ডিফল্ট সার্ভিস রিসেট হয়েছে ✓');
+      showToast('ডিফল্ট সার্ভিস রিসেট হয়েছে ✓');
     });
     document.getElementById('videoDlSettingsBackBtn').addEventListener('click', goBackStep);
     document.getElementById('saveVdlLinksBtn').addEventListener('click', () => {
@@ -1770,26 +1976,22 @@
         showToast('দুটো লিংকই সঠিকভাবে দাও!');
         return;
       }
-      try {
-        localStorage.setItem(VDL_LINKS_KEY, JSON.stringify({ fb, insta }));
-      } catch (e) {}
+      try { localStorage.setItem(VDL_LINKS_KEY, JSON.stringify({ fb, insta })); } catch (e) {}
       updateVdlConnectedLabels();
-      showToast('দুটো লিংকই সেভ ও কানেক্ট হয়েছে ✓');
+      showToast('দুটো লিংকই সেভ ও কানেক্ট হয়েছে ✓');
     });
     document.getElementById('resetVdlLinksBtn').addEventListener('click', () => {
-      try {
-        localStorage.setItem(VDL_LINKS_KEY, JSON.stringify(DEFAULT_VDL_LINKS));
-      } catch (e) {}
+      try { localStorage.setItem(VDL_LINKS_KEY, JSON.stringify(DEFAULT_VDL_LINKS)); } catch (e) {}
       loadVdlSettingsInputs();
       updateVdlConnectedLabels();
-      showToast('ডিফল্ট লিংক রিসেট হয়েছে ✓');
+      showToast('ডিফল্ট লিংক রিসেট হয়েছে ✓');
     });
 
     const fbUrlInput = document.getElementById('fbUrlInput');
     document.getElementById('fbPasteBtn').addEventListener('click', async () => {
       try {
         const text = await navigator.clipboard.readText();
-        if (text) { fbUrlInput.value = text.trim(); showToast('লিংক পেস্ট হয়েছে ✓'); }
+        if (text) { fbUrlInput.value = text.trim(); showToast('লিংক পেস্ট হয়েছে ✓'); }
         else showToast('ক্লিপবোর্ড খালি আছে');
       } catch (e) {
         fbUrlInput.focus();
@@ -1806,7 +2008,7 @@
       }
       const targetSite = getVdlLinks().fb;
       const copied = await copyLinkSilent(url);
-      showToast(copied ? 'লিংক কপি হয়েছে — সাইটে পেস্ট করো!' : 'FB ডাউনলোডার খুলছে...');
+      showToast(copied ? 'লিংক কপি হয়েছে — সাইটে পেস্ট করো!' : 'FB ডাউনলোডার খুলছে...');
       setTimeout(() => openExternalUrl(targetSite), 300);
     });
 
@@ -1814,7 +2016,7 @@
     document.getElementById('instaPasteBtn').addEventListener('click', async () => {
       try {
         const text = await navigator.clipboard.readText();
-        if (text) { instaUrlInput.value = text.trim(); showToast('লিংক পেস্ট হয়েছে ✓'); }
+        if (text) { instaUrlInput.value = text.trim(); showToast('লিংক পেস্ট হয়েছে ✓'); }
         else showToast('ক্লিপবোর্ড খালি আছে');
       } catch (e) {
         instaUrlInput.focus();
@@ -1832,19 +2034,19 @@
       const targetSite = getVdlLinks().insta;
       const copied = await copyLinkSilent(url);
       const isDefaultFastDl = /fastdl\.app/i.test(targetSite);
-      showToast(copied ? 'লিংক কপি হয়েছে — ডাউনলোডার খুলছে...' : 'INSTA ডাউনলোডার খুলছে...');
+      showToast(copied ? 'লিংক কপি হয়েছে — ডাউনলোডার খুলছে...' : 'INSTA ডাউনলোডার খুলছে...');
       setTimeout(() => openExternalUrl(isDefaultFastDl ? ('https://f-d.app/' + url) : targetSite), 250);
     });
     document.getElementById('saveAllKeysBtn').addEventListener('click', () => {
       persistKeys();
       updateAllUI();
-      showToast('সব API Key ও Gmail লেবেল সেভ হয়েছে ✓');
+      showToast('সব API Key ও Gmail লেবেল সেভ হয়েছে ✓');
     });
     document.getElementById('resetAllUsageBtn').addEventListener('click', () => {
       keys.forEach((k) => { k.used = 0; k.exhausted = false; });
       persistKeys();
       updateAllUI();
-      showToast('সব কাউন্ট রিসেট হয়েছে ✓');
+      showToast('সব কাউন্ট রিসেট হয়েছে ✓');
     });
     sendChatBtn.addEventListener('click', sendMessage);
     document.getElementById('btnCamera').addEventListener('click', () => document.getElementById('cameraInput').click());
@@ -1856,7 +2058,7 @@
     document.getElementById('attachRemoveBtn').addEventListener('click', clearAttachment);
     chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
 
-        updateAllUI();
+    updateAllUI();
     renderMessages();
 
     // PWA Install Prompt & Service Worker
@@ -1881,7 +2083,7 @@
 
     window.addEventListener('appinstalled', () => {
       installBanner.classList.remove('show');
-      showToast('অ্যাপ ইনস্টল সম্পন্ন হয়েছে ✓');
+      showToast('অ্যাপ ইনস্টল সম্পন্ন হয়েছে ✓');
     });
 
     if ('serviceWorker' in navigator) {

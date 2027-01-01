@@ -274,5 +274,15 @@
   };
 })();
 </script>
+<script>
+// Keep-Alive shell back navigation bridge
+document.addEventListener('click', function(e) {
+  var link = e.target.closest('a[href="index.html"]');
+  if (link && window.parent && window.parent !== window) {
+    e.preventDefault();
+    window.parent.postMessage({ type: 'khushir:goHome' }, '*');
+  }
+});
+</script>
 </body>
 </html>
